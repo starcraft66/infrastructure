@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ./resources/namespace.yaml
+- ./resources/default-private-key-policy.yaml
 
 namespace: cert-manager
 

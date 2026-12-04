@@ -4,6 +4,8 @@ metadata:
   name: unifi-controller
   annotations:
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    cert-manager.io/private-key-algorithm: "RSA"
+    cert-manager.io/private-key-size: "4096"
     # Disabled for now. Needs a rule or middleware to allow APs to communicate freely
     # traefik.ingress.kubernetes.io/router.middlewares: traefik-forward-auth@kubernetescrd
     traefik.ingress.kubernetes.io/router.tls.options: unifi-unifi@kubernetescrd

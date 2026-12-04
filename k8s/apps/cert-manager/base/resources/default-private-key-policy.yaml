@@ -1,0 +1,50 @@
+# cert-manager has no global default for the private key algorithm (it falls
+# back to RSA-2048). This policy defaults every Certificate that doesn't set
+# spec.privateKey.algorithm to ECDSA P-384, including the ones that
+# ingress-shim and gateway-shim generate from Ingress/Gateway/ListenerSet annotations.
+#
+# To opt out on a resource, set the algorithm explicitly: for an Ingress, use the
+# cert-manager.io/private-key-algorithm and cert-manager.io/private-key-size
+# annotations (see unifi-controller); for a Certificate, use spec.privateKey.
+#
+# Side effect: ingress-shim sees the defaulted field as drift and re-sends its
+# own spec on each resync. This policy re-applies the default, so the stored
+# object doesn't change, but an "UpdateCertificate" event is recorded each time.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: cert-manager-default-private-key
+spec:
+  failurePolicy: Fail
+  reinvocationPolicy: IfNeeded
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ["cert-manager.io"]
+      apiVersions: ["v1"]
+      operations: ["CREATE", "UPDATE"]
+      resources: ["certificates"]
+  matchConditions:
+  - name: algorithm-unset
+    expression: >-
+      !has(object.spec.privateKey) ||
+      !has(object.spec.privateKey.algorithm) ||
+      object.spec.privateKey.algorithm == ""
+  mutations:
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: >-
+        Object{
+          spec: Object.spec{
+            privateKey: Object.spec.privateKey{
+              algorithm: "ECDSA",
+              size: 384
+            }
+          }
+        }
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: cert-manager-default-private-key
+spec:
+  policyName: cert-manager-default-private-key

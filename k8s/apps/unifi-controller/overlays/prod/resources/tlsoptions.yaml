@@ -8,10 +8,9 @@ spec:
   minVersion: VersionTLS10
   sniStrict: true
   cipherSuites:
-# Cipher suites using RSA keys are disabled because we are
-# only using ECDSA certificates since traefik does not (yet?)
-# support using a combination of RSA and ECDSA certificates
-# like nginx does.
+# The unifi certificate is deliberately RSA-4096 (see the ingress
+# annotations) so that legacy devices limited to TLS 1.0/RSA keep working.
+# Traefik serves one certificate per hostname, so ECDSA suites are unused here.
   - "TLS_AES_256_GCM_SHA384"
   - "TLS_CHACHA20_POLY1305_SHA256"
   - "TLS_AES_128_GCM_SHA256"
