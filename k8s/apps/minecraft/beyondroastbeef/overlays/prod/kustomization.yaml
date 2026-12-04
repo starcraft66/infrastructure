@@ -4,7 +4,7 @@ namespace: beyondroastbeef
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java25@sha256:71c2d69d0f9d46b0e501cabb691142b2f0b64eaabce898993d01efb72064297e"
+  newTag: "java25@sha256:34d096decd5ae963ea0d540648b9b9b1254272bf53d2f22e8f8edb277b53adfd"
 
 resources:
 - ../../../base
