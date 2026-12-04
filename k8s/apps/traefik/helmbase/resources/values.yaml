@@ -116,14 +116,17 @@ tlsOptions:
   default:
     minVersion: VersionTLS12
     sniStrict: true
+    # Traefik serves a single certificate per hostname (RSA+ECDSA dual certs
+    # were declined upstream, traefik/traefik#3483). cert-manager certificates
+    # are ECDSA P-384, so the TLS 1.2 ECDHE_ECDSA suites are required; the
+    # ECDHE_RSA suites remain for any RSA certificate (e.g. the unifi host).
     cipherSuites:
-  # Cipher suites using ECDSA keys are disabled because we are
-  # only using ECDSA certificates since traefik does not (yet?)
-  # support using a combination of RSA and ECDSA certificates
-  # like nginx does.
     - "TLS_AES_256_GCM_SHA384"
     - "TLS_CHACHA20_POLY1305_SHA256"
     - "TLS_AES_128_GCM_SHA256"
+    - "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+    - "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+    - "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256"
     - "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
     - "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
     - "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA"
