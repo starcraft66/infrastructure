@@ -82,6 +82,7 @@ in
       ${lib.optionalString (cfg.oidcClientId != null) "--oidc-client-id=${cfg.oidcClientId}"} \
       --oidc-groups-claim=groups \
       --oidc-groups-prefix=oidc: \
+      --oidc-signing-algs=RS256,ES384 \
       --requestheader-client-ca-file=/var/lib/secrets/kubernetes/front-proxy-ca.pem \
       --requestheader-allowed-names="" \
       --requestheader-extra-headers-prefix=X-Remote-Extra- \

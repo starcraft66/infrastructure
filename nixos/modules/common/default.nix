@@ -25,6 +25,10 @@ in {
     services.openssh.enable = true;
     services.uptimed.enable = true;
 
+    # Issue ECDSA P-384 certificates instead of lego's P-256 default.
+    # Changing this makes the acme module re-issue existing certs on next activation.
+    security.acme.defaults.keyType = "ec384";
+
     programs.zsh.enable = true;
     users.defaultUserShell = pkgs.zsh;
 
