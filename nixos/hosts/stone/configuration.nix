@@ -7,6 +7,9 @@
 
   sops.defaultSopsFile = ../../../secrets/stone.yaml;
   sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  # Secrets are encrypted to the age key above; don't import the RSA host key
+  # as a GPG key (sops-nix's default), so it can be rotated independently.
+  sops.gnupg.sshKeyPaths = [ ];
   sops.secrets."nix-cache" = {
     sopsFile = ../../../secrets/nix-cache.yaml;
     mode = "0400";

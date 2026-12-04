@@ -1,7 +1,6 @@
 keys:
 - &tristan 85974506EC695392044308059D98CDACFF04FD78
 - &argocd-k8s-235 2DADB88EC6EA687971F53F10E9936473C592AEDF
-- &stone 876BE5D8B88B57724CE7DCB184C0FF4EC256ACA1
 - &lava-host age1q872u26jvf3nem0lzykcwfjp72x2p436dt43an50jdyp96gllsxqf7lz65
 - &sassaflash-host age1vpqhanknkf6n2r2zd77cdktdmhkvxuwavtdsfevs4m0r5ygl4ucs6dvfje
 - &stormfeather-host age1q5vunjrktv9a92knghg5tvwwh4cn8cngewc69fkecx5s3u62s46srrh7l2
@@ -35,7 +34,8 @@ creation_rules:
   key_groups:
   - pgp:
     - *tristan
-    - *stone
+    age:
+    - *stone-host
 - path_regex: secrets/lava\.yaml$
   key_groups:
   - pgp:

@@ -443,7 +443,7 @@ resource "cloudflare_dns_record" "stone_tdude_co-2179ebef8a058bba0e28d359c8bea8e
   name    = "stone.tdude.co"
   data = {
     algorithm   = 1
-    fingerprint = "EE92EB97F26A9CE1B9C4452F429708B5BEFB1EC3"
+    fingerprint = "99A652A9513BBAF486A05DCF411D76F66363AE53"
     type        = 1
   }
   type    = "SSHFP"
@@ -456,7 +456,7 @@ resource "cloudflare_dns_record" "stone_tdude_co-f7eab1022b4fa2ea46c02d454ec60fd
   name    = "stone.tdude.co"
   data = {
     algorithm   = 1
-    fingerprint = "5A905B9C8F5E8A9FB8B03B50CC33480A5FE3BB4865E5D7A724F9FCE7BFD2F7F3"
+    fingerprint = "A3F4168116366035CA6CB0427B8E39BBFC0279C362E8651CCCAFB73B1EECF4F5"
     type        = 2
   }
   type    = "SSHFP"
@@ -464,31 +464,7 @@ resource "cloudflare_dns_record" "stone_tdude_co-f7eab1022b4fa2ea46c02d454ec60fd
   proxied = false
 }
 
-resource "cloudflare_dns_record" "stone_tdude_co-d8d0c4a3f9343987ed015d04c9fde84c" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  data = {
-    algorithm   = 3
-    fingerprint = "78AEFE1AA58613C12494D80A0C11E216CF685F0B"
-    type        = 1
-  }
-  type    = "SSHFP"
-  ttl     = 1
-  proxied = false
-}
 
-resource "cloudflare_dns_record" "stone_tdude_co-26756bbbe9a8d030ff95e98b8a094c54" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  data = {
-    algorithm   = 3
-    fingerprint = "7ECB56E084127FDDCA1C7907FF5F6F2060540A5012B35D745FE5DDA96D494773"
-    type        = 2
-  }
-  type    = "SSHFP"
-  ttl     = 1
-  proxied = false
-}
 
 resource "cloudflare_dns_record" "stone_tdude_co-54891e7099e62a0309807495d5c2b331" {
   zone_id = cloudflare_zone.tdude_co.id
