@@ -510,6 +510,16 @@ resource "cloudflare_dns_record" "dkim_tdude_mail" {
   proxied = false
 }
 
+# DKIM RSA-4096 selector, generated on stone 2026-12-04 (replaces "mail", RSA-2048)
+resource "cloudflare_dns_record" "dkim_tdude_co_rsa_2026_12" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "rsa-2026-12._domainkey.tdude.co"
+  content = "v=DKIM1; k=rsa; p=MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEApWfPWv0Eik3sIjMMHZ0DlwHYfqzLBckJWd5m1p5QUtRqVE1NI/f6uLrGMIyozaRD0IWCENaXnZpXnfv5dbvmr1cji+NsO3xcUy0PDlqB8Ajh40FiamzHLj5NbH45Pp8jAHSCumBnj9+lSUPINKDUnz4OuedNWhQpSayYlxDDut0JboIuaLFE2MJiNMSjQigTqTXbTwkUHFnGAanpOgtX55mMD0tboavzIu/qryeZI9hTVPL5nDbdTvIAmnpk6YPHNJFwmMmH5yfD8OsApBcpwkrz0bSbAbTp3xmOxXpMluw7cfrTLDUvhup6zL0N/lO+qyisTTHtDiYq5EuRC9UoT8UTiqBNeNNAA8hV796wQIzboH5yBH7UVXK31nRF5w8Zm8WZDfL49OiPYHBWvF11RKBTp5Fj04k3lO/9QoCk6OfNod/w/PbER4DuTNvvrP6bqd78wfI6/dFIg7qCg4WFVe4duxBNmYZyp2JN3YHjaoc1k+PUNLKz/GMqeTrFLgp2GELfceXliGICGskdVpq/muPGK1TRKF5X0YaLmLaoBknT6UJSmFyssMRjoqAoDiPmQQ2vZ17oyPG9m4YM2TF6lnh+d+jZss968DIa/PpoBBgl7L55CtxnsrEGjjZV8npqmPcWUcSMlwgLkvkw5OcLOmVyb01lmdx6cpczoD2L8ZECAwEAAQ=="
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}
+
 resource "cloudflare_dns_record" "tdude_co_spf" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "tdude.co"

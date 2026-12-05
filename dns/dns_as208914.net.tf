@@ -82,3 +82,13 @@ resource "cloudflare_dns_record" "dkim_as208914_mail" {
   ttl     = 1
   proxied = false
 }
+
+# DKIM RSA-4096 selector, generated on stone 2026-12-04 (replaces "mail", RSA-2048)
+resource "cloudflare_dns_record" "dkim_as208914_net_rsa_2026_12" {
+  zone_id = cloudflare_zone.as208914_net.id
+  name    = "rsa-2026-12._domainkey.as208914.net"
+  content = "v=DKIM1; k=rsa; p=MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAq4ZCVY38VhHltkvCRMP1Pao9Ac4hTt3SqE68c+zxj+wwo6OHKjK4drtKvVOIDmkMg1W8/WE7oh7Rfkxa1s4n7X/riwJZoYop4rNda9iwLJxV8eU315yOgfMglW2SG9lkKtoVZf7+rBcKSafibq+MolDoBhrFbBv7V+KsoMrVTqHQ1IvIzxtXh4D5hVlmeNXBQov1UzQ5rgCrHzV8HHe1EixZJZ5mmtlrm2n4LZcfMArUXTriLyCe48s5P2GLCxIZuxrWq13oyaH3i9dgJ7D9cVSSXzt1Vz1x7k9XWojArL6/mlS37d1BZU3onZ/Q4zap+niHuifFFthXydxwNkM8Tu/oZTxjEUU0MhAew3Wcpb5EDcz37iPEbXRLJXRtSevv+kSeOEf8lyFlEPk7pEteliR1UFPck67d4EydL+X0JOU0Lm1FuOfF3fMzm4SESXrPMPtql6q3AvhEB3wdnhVNSMkgfjK/OEwAMz/PV7gzdSFiwrwvydElKQm3Jnw0vajaq/5wBrIKB+jnCpBDF6/O35Je/mOLtx7C9WBntlpzPSWuKLSzkdj8g7Exb5WRt1x1KI4ieihxGxVVI+7Q0tQK+3xs1HaEYTEQKheioKBDpthitPVfc2Or9wDZYJSJqvMWEOoECHUQrFO0+DcCbed0pkct78+NWXbwE283aIN3hEkCAwEAAQ=="
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}

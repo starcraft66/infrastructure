@@ -69,7 +69,17 @@ in
     hierarchySeparator = "/";
     lmtpSaveToDetailMailbox = false;
 
-    dkim.defaults.keyLength = 2048;
+    # Only affects keys generated from now on; existing keys are never regenerated.
+    dkim.defaults.keyLength = 4096;
+    # Selector rollover (2026-12): sign with the new RSA-4096 selector alongside the
+    # old 2048-bit "mail" key until the new DNS record is published and verified,
+    # then drop "mail" here but keep its DNS record ~2 weeks before revoking it (p=).
+    dkim.domains = lib.genAttrs config.mailserver.domains (_: {
+      selectors = {
+        mail = { };
+        "rsa-2026-12".keyLength = 4096;
+      };
+    });
 
     monitoring.enable = true;
     monitoring.alertAddress = "starcraft66@gmail.com";
