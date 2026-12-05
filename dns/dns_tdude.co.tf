@@ -492,10 +492,11 @@ resource "cloudflare_dns_record" "stone_tdude_co-7355b626ba8aa8028c6871fa64f5dae
   proxied = false
 }
 
+# Revoked 2026-12-04: legacy 2016 selector, nothing signs with it.
 resource "cloudflare_dns_record" "_201608__domainkey_tdude_co-e93f862066906dc624a65310026c16cc" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "201608._domainkey.tdude.co"
-  content = "v=DKIM1; k=rsa; s=email; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyxeUzz+l0IQZG0Nn7CJgroSmazG4p0azC1nyydwkZ9nKQ0H5en9dNClX8Epw6onyn8sqYpQQoBhW/TgMBjvmFZp9zOZxddCxgR3vAckeTUtiLR7F4hI339xyXhQgnVsQNCglTGaz27ca/WXVByp13A5cqXnu1V7r+9xVlteXrs2OdCehtDRnRfWBZR13yifeKTLUWJ444T5K4wjqRf5oApJKTcLi6S+fVK3eDJ2hm0Yvre1vMrJhz+zoLvUNyujxZAlkx+Me/bFxqTu3dFSUo8ySaWaNhBPu1CePQ4Jc+1AoRAUOz2sx5SyT12s/0dBa3gJnP2SKCzHZTjERNfiPHwIDAQAB"
+  content = "v=DKIM1; k=rsa; p="
   type    = "TXT"
   ttl     = 1
   proxied = false
