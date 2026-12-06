@@ -12,7 +12,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixos";
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
-    colmena.url = "github:zhaofengli/colmena";
+    colmena.url = "github:nix-community/colmena/release-0.6.x";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
     tdude-website.url = "git+https://git.tdude.co/tristan/www.tdude.co.git";
     tdude-website.inputs.nixpkgs.follows = "nixos";
