@@ -103,10 +103,10 @@
         '';
       };
       mkUrlSafePkiRole = pkiRole: libprev.replaceStrings [ ":" ] [ "_" ] pkiRole;
-      mkEtcdCertificateTemplate = clusterName: pkiRole: name: commonName: writeDir: mkCertificateTemplate clusterName "etcd" pkiRole name commonName [ ] [ ] writeDir;
-      mkEtcdServerCertificateTemplate = clusterName: commonName: writeDir: mkEtcdCertificateTemplate clusterName "server" "server" commonName writeDir;
-      mkEtcdClientCertificateTemplate = clusterName: commonName: writeDir: mkEtcdCertificateTemplate clusterName "client" "client" commonName writeDir;
-      mkEtcdPeerCertificateTemplate = clusterName: commonName: writeDir: mkEtcdCertificateTemplate clusterName "peer" "peer" commonName writeDir;
+      mkEtcdCertificateTemplate = clusterName: pkiRole: name: commonName: ipSans: writeDir: mkCertificateTemplate clusterName "etcd" pkiRole name commonName [ ] ipSans writeDir;
+      mkEtcdServerCertificateTemplate = clusterName: commonName: ipSans: writeDir: mkEtcdCertificateTemplate clusterName "server" "server" commonName ipSans writeDir;
+      mkEtcdClientCertificateTemplate = clusterName: commonName: writeDir: mkEtcdCertificateTemplate clusterName "client" "client" commonName [ ] writeDir;
+      mkEtcdPeerCertificateTemplate = clusterName: commonName: ipSans: writeDir: mkEtcdCertificateTemplate clusterName "peer" "peer" commonName ipSans writeDir;
       mkKubernetesCertificateTemplate = clusterName: name: spec: /*(pkiRole: commonName: altNames: ipSans:)*/ writeDir: mkCertificateTemplate clusterName "kubernetes" (mkUrlSafePkiRole spec.pkiRole) name spec.commonName spec.altNames spec.ipSans writeDir;
       mkFrontProxyCertificateTemplate = clusterName: pkiRole: name: commonName: writeDir: mkCertificateTemplate clusterName "front-proxy" pkiRole name commonName [ ] [ ] writeDir;
       mkFrontProxyClientCertificateTemplate = clusterName: commonName: writeDir: mkFrontProxyCertificateTemplate clusterName "client" "front-proxy-client" commonName writeDir;
