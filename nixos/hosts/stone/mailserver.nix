@@ -56,10 +56,12 @@ in
     # Reference the existing ACME configuration created by nginx
     x509.useACMEHost = config.mailserver.fqdn;
 
-    enableImap = true;
-    enableImapSsl = true;
-    enableSubmission = true;
-    enableSubmissionSsl = true;
+    listeners = {
+      imap.enable = true;
+      imaps.enable = true;
+      submission.enable = true;
+      submissions.enable = true;
+    };
 
     accounts = {
       "tristan@tdude.co" = {
