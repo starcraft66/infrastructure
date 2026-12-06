@@ -39,6 +39,17 @@
             "groupName": "mediaserver packages",
             "pinDigests": true,
         },
+        {
+            "description": "Tracearr TimescaleDB: tags like pg18.4-ts2.29.1 are not valid docker versions (only digests would update); stay on PostgreSQL 18 since a major needs pg_upgrade of the data volume",
+            "matchFileNames": [
+                "k8s/apps/mediaserver/**"
+            ],
+            "matchPackageNames": [
+                "timescale/timescaledb-ha",
+            ],
+            "versioning": "regex:^pg(?<major>\\d+)\\.(?<minor>\\d+)-ts(?<patch>\\d+)\\.(?<build>\\d+)\\.(?<revision>\\d+)$",
+            "allowedVersions": "/^pg18\\./",
+        },
         // home-automation packages
         {
             "description": "Group home-automation stack dependencies",
