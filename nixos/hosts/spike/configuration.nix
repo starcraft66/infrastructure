@@ -28,5 +28,10 @@
 
   services.openssh.enable = true;
 
+  # pg-305-1700-1 still has a PostgreSQL 16 data directory. Migrate it to 18
+  # (dump, remove from DCS, bootstrap, restore) once spike is running 26.11,
+  # then drop this pin.
+  services.tdude.patroni.postgresqlPackage = pkgs.postgresql_16;
+
   system.stateVersion = "26.11";
 }

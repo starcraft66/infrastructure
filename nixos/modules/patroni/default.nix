@@ -30,6 +30,18 @@ in
       };
     };
 
+    postgresqlPackage = mkOption {
+      type = types.package;
+      default = pkgs.postgresql_18;
+      defaultText = literalExpression "pkgs.postgresql_18";
+      description = ''
+        PostgreSQL package for the cluster. The data directory is versioned
+        (/var/lib/postgresql/<major>), so changing the major version is a
+        migration, not a config change: dump the old cluster, remove it from
+        the DCS, let Patroni bootstrap the new version, then restore.
+      '';
+    };
+
     postgresPort = mkOption {
       type = types.port;
       default = 5432;

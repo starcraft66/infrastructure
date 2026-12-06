@@ -28,7 +28,7 @@ in
 lib.mkIf cfg.enable {
   services.patroni = {
     enable = true;
-    postgresqlPackage = pkgs.postgresql_16;
+    postgresqlPackage = cfg.postgresqlPackage;
 
     scope = cfg.clusterName;
     name = config.networking.hostName;
