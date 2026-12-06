@@ -1,0 +1,97 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracearr
+  labels:
+    app.kubernetes.io/name: tracearr
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  # Singleton poller - only 1 replica supported (per upstream Helm chart).
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tracearr
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tracearr
+    spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: tracearr
+      # Dockerfile user is 1001:1001 (per upstream Helm chart).
+      securityContext:
+        fsGroup: 1001
+      containers:
+      - name: tracearr
+        image: ghcr.io/connorgallopo/tracearr:2.8.3
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 1001
+          runAsGroup: 1001
+          runAsNonRoot: true
+        envFrom:
+        - secretRef:
+            name: tracearr-secrets
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: HOST
+          value: "0.0.0.0"
+        - name: TZ
+          value: "America/Toronto"
+        - name: REDIS_URL
+          value: "redis://tracearr-redis:6379"
+        # Single Traefik hop: trust X-Forwarded-For/Host for client IPs,
+        # Secure cookies and login origin checks.
+        - name: TRUST_PROXY
+          value: "true"
+        - name: LOG_LEVEL
+          value: "info"
+        ports:
+        - name: "http"
+          containerPort: 3000
+          protocol: TCP
+        volumeMounts:
+        - name: tracearr-backups
+          mountPath: /data/backup
+        - name: tracearr-images
+          mountPath: /data/tracearr/image-cache
+        resources:
+          requests:
+            cpu: "0.25"
+            memory: "512Mi"
+          limits:
+            cpu: "2"
+            memory: "1Gi"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          periodSeconds: 10
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          failureThreshold: 5
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+      volumes:
+      - name: tracearr-backups
+        persistentVolumeClaim:
+          claimName: tracearr-backups
+      - name: tracearr-images
+        persistentVolumeClaim:
+          claimName: tracearr-image-cache

@@ -1,0 +1,56 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tracearr-timescale-data
+  labels:
+    app.kubernetes.io/name: tracearr-timescale
+spec:
+  accessModes:
+  - "ReadWriteOnce"
+  storageClassName: truenas-iscsi-spitfire-fast
+  resources:
+    requests:
+      storage: "20Gi"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tracearr-redis-data
+  labels:
+    app.kubernetes.io/name: tracearr-redis
+spec:
+  accessModes:
+  - "ReadWriteOnce"
+  storageClassName: truenas-iscsi-spitfire-fast
+  resources:
+    requests:
+      storage: "2Gi"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tracearr-backups
+  labels:
+    app.kubernetes.io/name: tracearr
+spec:
+  accessModes:
+  - "ReadWriteOnce"
+  storageClassName: truenas-iscsi-spitfire-fast
+  resources:
+    requests:
+      storage: "5Gi"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tracearr-image-cache
+  labels:
+    app.kubernetes.io/name: tracearr
+spec:
+  accessModes:
+  - "ReadWriteOnce"
+  storageClassName: truenas-iscsi-spitfire-fast
+  resources:
+    requests:
+      storage: "5Gi"

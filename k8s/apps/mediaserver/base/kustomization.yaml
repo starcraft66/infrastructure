@@ -12,6 +12,9 @@ resources:
 - ./resources/jellyfin.yaml
 - ./resources/wizarr.yaml
 - ./resources/jellyswarrm.yaml
+- ./resources/tracearr.yaml
+- ./resources/tracearr-timescale.yaml
+- ./resources/tracearr-redis.yaml
 - ./resources/pvc.yaml
 - ./resources/rbac.yaml
 - ./resources/namespace.yaml
@@ -41,3 +44,9 @@ images:
   newTag: "12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
 - name: ghcr.io/llukas22/jellyswarrm
   newTag: "1.0.0@sha256:d60beac8e488d47bad5bf3dad89ade0c33820b6c9ba7e2b3c02763825254271e"
+- name: ghcr.io/connorgallopo/tracearr
+  newTag: "2.8.3@sha256:df06e1a22b7eda67929a3076c5fe4ad2e03df8f92324ab09c2f3b18137a82c83"
+- name: timescale/timescaledb-ha
+  newTag: "pg18.4-ts2.29.1@sha256:26a7598a17939878a388864a8faea56f4b90558163b28cfa0e73600091689c82"
+- name: redis
+  newTag: "8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
