@@ -394,11 +394,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1758665190,
-        "narHash": "sha256-Fc1+cqqrOPnx3kVQtxzeHNT26UV5CporvDjO2Y/jKQI=",
+        "lastModified": 1796537610,
+        "narHash": "sha256-aj68vQeTkazz2MmnsG3hpSrsv5x0M07shKB6EeYswfA=",
         "ref": "refs/heads/master",
-        "rev": "addb41f082c508f875c1f570f344a60e4376e36c",
-        "revCount": 27,
+        "rev": "a1da3b26e9bf5682b9dad20711d019ce76efb645",
+        "revCount": 28,
         "type": "git",
         "url": "https://git.tdude.co/tristan/www.tdude.co.git"
       },
