@@ -46,5 +46,5 @@
   #  Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
   boot.kernel.sysctl."vm.overcommit_memory" = lib.mkForce "1";
 
-  system.stateVersion = "23.11";
+  system.stateVersion = "26.11";
 }

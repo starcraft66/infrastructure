@@ -14,13 +14,30 @@ in
   sops.secrets."mailserver-hashedpw-ups-235@tdude.co" = { };
   sops.secrets."mailserver-hashedpw-paperless@tdude.co" = { };
 
-  services.monit = {
-    config = lib.mkBefore ''
-      set mail-format {
-        from: monit@${config.networking.domain}
-      }
-    '';
-  };
+  # Replaces the retired mailserver.monitoring (monit) module: alert through the
+  # existing Prometheus/Alertmanager stack when a mail service unit stops running.
+  # A separate rule file: the module joins `services.prometheus.rules` entries with
+  # newlines, so a second JSON document there is silently ignored.
+  services.prometheus.ruleFiles = [
+    (pkgs.writeText "mailserver.rules.json" (builtins.toJSON {
+      groups = [{
+        name = "mailserver";
+        rules = [{
+          alert = "MailServiceDown";
+          expr = ''
+            node_systemd_unit_state{name=~"(postfix|dovecot|rspamd|redis-rspamd)\\.service",state="active"} == 0
+            or absent(node_systemd_unit_state{name="postfix.service",state="active"})
+          '';
+          for = "2m";
+          labels.severity = "critical";
+          annotations = {
+            summary = "Mail service {{ $labels.name }} is not running on stone";
+            description = "systemd reports {{ $labels.name }} as not active for over 2 minutes.";
+          };
+        }];
+      }];
+    }))
+  ];
 
   services.nginx = {
     enable = true;
@@ -41,10 +58,12 @@ in
     # Reference the existing ACME configuration created by nginx
     x509.useACMEHost = config.mailserver.fqdn;
 
-    enableImap = true;
-    enableImapSsl = true;
-    enableSubmission = true;
-    enableSubmissionSsl = true;
+    listeners = {
+      imap.enable = true;
+      imaps.enable = true;
+      submission.enable = true;
+      submissions.enable = true;
+    };
 
     accounts = {
       "tristan@tdude.co" = {
@@ -81,9 +100,6 @@ in
       };
     });
 
-    monitoring.enable = true;
-    monitoring.alertAddress = "starcraft66@gmail.com";
-
-    stateVersion = 3;
+    stateVersion = 5;
   };
 }

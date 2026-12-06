@@ -1,8 +1,8 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixos.url = "github:nixos/nixpkgs/nixos-26.05";
-    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    nixos.url = "github:nixos/nixpkgs/nixos-26.11";
+    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     simple-nixos-mailserver.inputs.nixpkgs.follows = "nixos";
     flake-compat.url = "github:edolstra/flake-compat";
     flake-compat.flake = false;
@@ -12,7 +12,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixos";
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
-    colmena.url = "github:zhaofengli/colmena";
+    colmena.url = "github:nix-community/colmena/release-0.6.x";
     colmena.inputs.nixpkgs.follows = "nixpkgs";
     tdude-website.url = "git+https://git.tdude.co/tristan/www.tdude.co.git";
     tdude-website.inputs.nixpkgs.follows = "nixos";

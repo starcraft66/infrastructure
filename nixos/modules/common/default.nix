@@ -64,12 +64,16 @@ in {
     services.avahi = {
       enable = true;
       nssmdns4 = true;
-      ipv4 = true;
-      ipv6 = true;
-      publish = {
-        enable = true;
-        addresses = true;
-        workstation = true;
+      settings = {
+        server = {
+          use-ipv4 = true;
+          use-ipv6 = true;
+        };
+        publish = {
+          disable-publishing = false;
+          publish-addresses = true;
+          publish-workstation = true;
+        };
       };
     };
 
@@ -147,10 +151,39 @@ in {
       '';
       settings = {
         trusted-users = [ "root" "@wheel" ];
+        # Hardlink identical files as paths are added to the store.
+        auto-optimise-store = true;
+      };
+      # auto-optimise-store only covers new paths; this pass also dedupes
+      # what was already in the store and anything it missed.
+      optimise = {
+        automatic = true;
+        dates = [ "weekly" ];
+        persistent = true;
+        randomizedDelaySec = "1h";
+      };
+      # Drop generations older than 14 days, then collect unreachable paths.
+      # The random delay keeps nodes in the same cluster from collecting at once.
+      gc = {
+        automatic = true;
+        dates = "daily";
+        options = "--delete-older-than 14d";
+        persistent = true;
+        randomizedDelaySec = "1h";
       };
       registry = {
         self.flake = inputs.self;
       };
+    };
+
+    # Keep store maintenance from competing with etcd/patroni for disk and CPU.
+    systemd.services.nix-gc.serviceConfig = {
+      CPUSchedulingPolicy = "idle";
+      IOSchedulingClass = "idle";
+    };
+    systemd.services.nix-optimise.serviceConfig = {
+      CPUSchedulingPolicy = "idle";
+      IOSchedulingClass = "idle";
     };
   };
 }
