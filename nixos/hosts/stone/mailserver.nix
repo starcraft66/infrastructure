@@ -98,6 +98,6 @@ in
       };
     });
 
-    stateVersion = 3;
+    stateVersion = 5;
   };
 }
