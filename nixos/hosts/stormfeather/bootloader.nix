@@ -2,7 +2,6 @@
 
 {
   boot.loader.grub.enable = lib.mkDefault true;
-  boot.initrd.systemd.enable = true;
   boot.initrd.network = {
     enable = true;
     ssh = {

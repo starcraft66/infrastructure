@@ -14,13 +14,28 @@ in
   sops.secrets."mailserver-hashedpw-ups-235@tdude.co" = { };
   sops.secrets."mailserver-hashedpw-paperless@tdude.co" = { };
 
-  services.monit = {
-    config = lib.mkBefore ''
-      set mail-format {
-        from: monit@${config.networking.domain}
-      }
-    '';
-  };
+  # Replaces the retired mailserver.monitoring (monit) module: alert through the
+  # existing Prometheus/Alertmanager stack when a mail service unit stops running.
+  services.prometheus.rules = [
+    (builtins.toJSON {
+      groups = [{
+        name = "mailserver";
+        rules = [{
+          alert = "MailServiceDown";
+          expr = ''
+            node_systemd_unit_state{name=~"(postfix|dovecot|rspamd|redis-rspamd)\\.service",state="active"} == 0
+            or absent(node_systemd_unit_state{name="postfix.service",state="active"})
+          '';
+          for = "2m";
+          labels.severity = "critical";
+          annotations = {
+            summary = "Mail service {{ $labels.name }} is not running on stone";
+            description = "systemd reports {{ $labels.name }} as not active for over 2 minutes.";
+          };
+        }];
+      }];
+    })
+  ];
 
   services.nginx = {
     enable = true;
@@ -80,9 +95,6 @@ in
         "rsa-2026-12".keyLength = 4096;
       };
     });
-
-    monitoring.enable = true;
-    monitoring.alertAddress = "starcraft66@gmail.com";
 
     stateVersion = 3;
   };
