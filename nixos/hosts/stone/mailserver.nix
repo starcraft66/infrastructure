@@ -16,8 +16,10 @@ in
 
   # Replaces the retired mailserver.monitoring (monit) module: alert through the
   # existing Prometheus/Alertmanager stack when a mail service unit stops running.
-  services.prometheus.rules = [
-    (builtins.toJSON {
+  # A separate rule file: the module joins `services.prometheus.rules` entries with
+  # newlines, so a second JSON document there is silently ignored.
+  services.prometheus.ruleFiles = [
+    (pkgs.writeText "mailserver.rules.json" (builtins.toJSON {
       groups = [{
         name = "mailserver";
         rules = [{
@@ -34,7 +36,7 @@ in
           };
         }];
       }];
-    })
+    }))
   ];
 
   services.nginx = {
