@@ -117,6 +117,15 @@
             "allowedVersions": "<11.0.0",
         },
         {
+            "description": "Multus: the release manifest references the floating :snapshot image, so the image is pinned separately in kustomize images:; bump both together",
+            "matchFileNames": ["k8s/apps/multus/**"],
+            "matchPackageNames": [
+                "k8snetworkplumbingwg/multus-cni",
+                "ghcr.io/k8snetworkplumbingwg/multus-cni",
+            ],
+            "groupName": "multus",
+        },
+        {
             "description": "Skip changelog fetching for huge monorepos; recursive git-tree walks take minutes and stall the run",
             "matchSourceUrls": [
                 "https://github.com/bitnami/charts",
@@ -166,6 +175,20 @@
             "depNameTemplate": "cloudnative-pg/cloudnative-pg",
             "versioningTemplate": "semver",
             "autoReplaceStringTemplate": "https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/v{{{newValue}}}/releases/cnpg-{{{newValue}}}.yaml"
+        },
+        {
+            "description": "Track Multus release manifests by GitHub release tag",
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/^k8s\/apps\/multus\/base\/kustomization\\.yaml$/"
+            ],
+            "matchStrings": [
+                "https://raw\\.githubusercontent\\.com/k8snetworkplumbingwg/multus-cni/v(?<currentValue>\\d+\\.\\d+\\.\\d+)/deployments/multus-daemonset\\.yml"
+            ],
+            "datasourceTemplate": "github-releases",
+            "depNameTemplate": "k8snetworkplumbingwg/multus-cni",
+            "versioningTemplate": "semver",
+            "autoReplaceStringTemplate": "https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/v{{{newValue}}}/deployments/multus-daemonset.yml"
         },
         {
             "description": "Track KubeVirt operator release manifests by GitHub release tag",
