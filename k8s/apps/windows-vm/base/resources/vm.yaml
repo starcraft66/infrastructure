@@ -23,8 +23,11 @@ spec:
             disk:
               bus: sata
           interfaces:
+          # passt (core binding, PasstBinding gate is beta/on by default since v1.9) gives
+          # the guest the pod's own IPv4 and IPv6 addresses via DHCP/DHCPv6/NDP; only the
+          # declared ports are forwarded inbound (this also keeps passt's memory overhead low).
           - name: default
-            masquerade: {}
+            passtBinding: {}
             ports:
             - name: rdp
               port: 3389

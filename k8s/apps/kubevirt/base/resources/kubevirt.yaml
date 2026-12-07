@@ -8,7 +8,5 @@ spec:
   configuration:
     developerConfiguration: 
       featureGates:
-        - VMExport
         - BlockVolume
         - HostDisk
-        - Passt

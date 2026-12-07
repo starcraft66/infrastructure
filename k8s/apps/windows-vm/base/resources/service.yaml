@@ -12,3 +12,4 @@ spec:
   selector:
     vm.kubevirt.io/name: windows-vm
   type: ClusterIP
+  ipFamilyPolicy: PreferDualStack
