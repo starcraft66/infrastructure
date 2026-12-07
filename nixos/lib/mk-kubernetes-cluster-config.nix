@@ -59,6 +59,7 @@ in
     dnsResolvers = [ profile.corednsServiceIps.ipv6 profile.corednsServiceIps.ipv4 ];
     apiserverAddress = "https://${currentFqdn}:6443";
     kube-proxy.enable = false;
+    inherit (profile) cni;
     pki = {
       vaultURL = vaultAgentUrl;
       vaultSNI = profile.domains.vault;

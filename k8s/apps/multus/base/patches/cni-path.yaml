@@ -22,6 +22,9 @@
     hostPath:
       path: /etc/cni/multus.d
       type: ""
+  # The thin entrypoint installs the multus binary here (copy to a temp file, then
+  # rename); the CNI config itself is rendered by Nix (services.tdude.kubernetes.worker.cni).
   - name: cnibin
-    emptyDir: {}
+    hostPath:
+      path: /opt/cni/bin
     

@@ -25,31 +25,6 @@ in
         inherit config cfg profile;
       })
       {
-        # Multus for the Home Assistant host bridge.
-        systemd.tmpfiles.rules = [
-          "d /etc/cni/multus.d 0770 root root -"
-        ];
-        services.kubernetes.kubelet.cni.packages = with pkgs; [ multus-cni ];
-        services.kubernetes.kubelet.cni.config = lib.mkForce [
-          {
-            name = "multus-cni-network";
-            type = "multus";
-            capabilities.portMappings = true;
-            delegates = [
-              {
-                cniVersion = "0.3.1";
-                name = "default-cni-network";
-                plugins = [
-                  {
-                    name = "cilium";
-                    type = "cilium-cni";
-                  }
-                ];
-              }
-            ];
-            kubeconfig = "/etc/cni/multus.d/multus.kubeconfig";
-          }
-        ];
         services.tdude.kubernetes.worker.nvidia.enable = true;
       }
     ]

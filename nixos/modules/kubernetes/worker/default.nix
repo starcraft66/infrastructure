@@ -5,7 +5,7 @@ let
   netTypes = pkgs.lib.tdude.net.types;
 in
 {
-  imports = [ ./coredns.nix ./cilium.nix ./pki.nix ./proxy.nix ./kubelet.nix ];
+  imports = [ ./coredns.nix ./cni.nix ./pki.nix ./proxy.nix ./kubelet.nix ];
 
   options.services.tdude.kubernetes.worker = {
     enable = options.mkEnableOption "Enable the kubernetes control-plane role";

@@ -74,7 +74,6 @@
                 };
               in
               {
-                cni-plugin-cilium = super.callPackage ./nixos/pkgs/cni-plugin-cilium.nix { };
                 openbao-agent-pki-threshold = super.openbao.overrideAttrs (old: {
                   patches = (old.patches or [ ]) ++ [ ./nixos/pkgs/openbao-agent-pki-threshold.patch ];
                   postPatch = (old.postPatch or "") + ''

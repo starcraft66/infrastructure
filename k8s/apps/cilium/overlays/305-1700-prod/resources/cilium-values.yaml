@@ -1,6 +1,8 @@
-# This is installed by Nix
+# The agent installs the cilium-cni binary into /opt/cni/bin (pinned to this chart's
+# version); the CNI config itself is rendered by Nix (services.tdude.kubernetes.worker.cni).
 cni:
-  install: false
+  install: true
+  customConf: true
 
 # Enable BGP
 bgpControlPlane:

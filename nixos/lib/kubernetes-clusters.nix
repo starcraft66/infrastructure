@@ -26,6 +26,7 @@ let
     , oidcClientId
     , initialClusterState
     , patroniSynchronousMode
+    , cni ? { }
     ,
     }:
     let
@@ -66,6 +67,13 @@ let
         podCidrs
         serviceCidrs
         ;
+
+      # Pod networking: see services.tdude.kubernetes.worker.cni.
+      cni = {
+        primary = cni.primary or "cilium";
+        chained = cni.chained or [ ];
+        multus.enable = cni.multus.enable or false;
+      };
 
       apiServiceIps = {
         ipv4 = addressAt 1 serviceCidrs.ipv4;
@@ -130,5 +138,7 @@ in
     oidcClientId = "648c3180-0c65-4b72-ac17-1da6abf53b9c";
     initialClusterState = "new";
     patroniSynchronousMode = false;
+    # Multus for the Home Assistant ipvlan attachment.
+    cni.multus.enable = true;
   };
 }
