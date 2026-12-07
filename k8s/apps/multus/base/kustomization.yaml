@@ -24,4 +24,4 @@ patches:
 # same release as the manifest.
 images:
 - name: ghcr.io/k8snetworkplumbingwg/multus-cni
-  newTag: v4.3.2
+  newTag: v4.3.2@sha256:82310e48db2eddf8c2329c1199d5693dc54532c773081a319bf19290a4ce6f73
