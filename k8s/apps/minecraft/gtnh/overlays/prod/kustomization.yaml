@@ -4,7 +4,7 @@ namespace: gtnh
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java25@sha256:34d096decd5ae963ea0d540648b9b9b1254272bf53d2f22e8f8edb277b53adfd"
+  newTag: "java25@sha256:5942d0405e80b59d1116455587bbf5cfbc6d200bcb0d708e608eff5e89505867"
 
 resources:
 - ../../../base
