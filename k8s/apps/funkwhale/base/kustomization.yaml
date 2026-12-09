@@ -13,7 +13,7 @@ namespace: redis-operator
 
 images:
 - name: funkwhale/api
-  newTag: "2.0.17-legacycpu@sha256:bb5e1c28446e4516a93475e502ba9468c3b887c372360af20ee9e64a177e4d11"
+  newTag: "2.0.18-legacycpu@sha256:171b02a75fbd69d5cc2b27724d6b6e375c90cdd632d2d926008633fa3ea16464"
 - name: funkwhale/front
   newTag: "2.0.17-legacycpu@sha256:eafb070c4a281091aac339dad3d2202639681b334797530d564d8d17498e3715"
 
