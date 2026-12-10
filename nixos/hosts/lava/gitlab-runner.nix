@@ -37,7 +37,9 @@
       limit = 1;
       requestConcurrency = 1;
       registrationFlags = [ "--docker-network-mode gitlab-ci" ];
-      dockerImage = "nixpkgs/nix";
+      # The host /nix/store is mounted over the image's, so the image must not keep
+      # its shell under /nix (nixpkgs/nix broke once lava GC'd its glibc).
+      dockerImage = "alpine:3.25";
       dockerPullPolicy = "if-not-present";
       dockerPrivileged = false;
       dockerVolumes = [

@@ -6,7 +6,7 @@ check:
   stage: check
   tags:
   - nix
-  image: nixpkgs/nix
+  image: alpine:3.25
   rules:
   - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     changes:
@@ -30,7 +30,7 @@ publish-cache:
   stage: publish
   tags:
   - nix
-  image: nixpkgs/nix
+  image: alpine:3.25
   rules:
   - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api"'
     when: manual
