@@ -61,7 +61,7 @@ configMapGenerator:
   - EULA=TRUE
   - TYPE=VANILLA
   # renovate: datasource=custom.mojang depName=vanilla
-  - VERSION=26.3
+  - VERSION=26.4
   - DIFFICULTY=hard
   - ICON=""
   - MAX_PLAYERS=20
