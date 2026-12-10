@@ -25,13 +25,13 @@ images:
 - name: plexinc/pms-docker
   digest: sha256:78be67b5a53da4ca21c9c78614486b9e54a39715f2c4eb558b451c7ff49e02ff
 - name: ghcr.io/linuxserver/radarr
-  digest: sha256:77dff080a4596fc5d13ed3af0753aa34747d7b600b8d7b831b6f5bb9e1cbeb9b
+  digest: sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
 - name: ghcr.io/linuxserver/sonarr
   digest: sha256:8f4571cb63ab8f187723a0aa23c9346f5d12b85352e864267e1885ccbafca535
 - name: ghcr.io/linuxserver/lidarr
-  digest: sha256:3f8b3852b29be71c5cc3d070350d9993931323c96d0fadfbc64235794b3fc1af
+  digest: sha256:d5d36bde027db0f0a220998405133b91f2e0bb72126a581677457c05a251d6e4
 - name: ghcr.io/linuxserver/prowlarr
-  newTag: develop@sha256:e7824200b5b7c3e1c3c1ad1de0a7dd248ad202a98cb0000022e5ba1624a1f79c
+  newTag: develop@sha256:f2287d383f65abea31065e14db611b0313e1a13eeaeae9f8191f016f137b8af3
 - name: ghcr.io/autobrr/qui
   newTag: v1.37.0@sha256:73e662791712a01dd1f7565b21792a406e3478f7257937e9e0bb110614cc4075
 - name: qbittorrentofficial/qbittorrent-nox
@@ -47,6 +47,6 @@ images:
 - name: ghcr.io/connorgallopo/tracearr
   newTag: "3.3.0@sha256:37ddcc5b27d7be361148f9968d67f032d09d98fab7f6553a723c9889f6c69194"
 - name: timescale/timescaledb-ha
-  newTag: "pg18.4-ts2.29.1@sha256:26a7598a17939878a388864a8faea56f4b90558163b28cfa0e73600091689c82"
+  newTag: "pg18.7-ts2.32.2@sha256:547b93bd10d7439e9842e36516228810ad5d2fb9746465ff3ea9bceaf0510480"
 - name: redis
-  newTag: "8-alpine@sha256:3811787313eba226a2ef38658c6ccb91cd5e110edc89c37767de373120a0e5a0"
+  newTag: "8-alpine@sha256:2bde1a2433be5f310d1be735ac9024348caee9e03de84e20f17bc324d8c04177"
