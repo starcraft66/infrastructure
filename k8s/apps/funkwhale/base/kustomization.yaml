@@ -15,7 +15,7 @@ images:
 - name: funkwhale/api
   newTag: "2.0.17-legacycpu@sha256:bb5e1c28446e4516a93475e502ba9468c3b887c372360af20ee9e64a177e4d11"
 - name: funkwhale/front
-  newTag: "2.0.17-legacycpu@sha256:eafb070c4a281091aac339dad3d2202639681b334797530d564d8d17498e3715"
+  newTag: "2.0.18-legacycpu@sha256:003a89376b8cbd4707a8f79aabcdc55c2ecd15601481a450f9d559e517d90725"
 
 configMapGenerator:
 - name: funkwhale
