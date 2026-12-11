@@ -4,7 +4,7 @@ namespace: ftb-ultimate
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java8-multiarch@sha256:fe20affe55afbf0c4c8517e3b52a95d8fdb868db3f5115847b97ff1487583eb5"
+  newTag: "java8-multiarch@sha256:bda1f09ffdead5ea45eec4230c09d8f7cfc8215f9722d19effc88ac6dd9e06ee"
 
 resources:
 - ../../../base
