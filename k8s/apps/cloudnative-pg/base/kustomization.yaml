@@ -12,7 +12,7 @@ helmCharts:
 # automatically (see kube-prometheus-kubespray kube-prometheus.jsonnet).
 - name: cluster
   releaseName: cnpg-grafana
-  version: 0.0.5
+  version: 0.0.6
   repo: https://cloudnative-pg.github.io/grafana-dashboards
   namespace: cnpg
 
