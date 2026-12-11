@@ -4,7 +4,7 @@ namespace: nextcloud
 
 images:
 - name: docker.io/library/nextcloud
-  newTag: "35.0-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f"
+  newTag: "35.0-apache@sha256:5431512180199cf20f008e51f364399d277f532ccbf1c61dec6ea4f98959d378"
 
 resources:
 - ../../base
