@@ -4,7 +4,7 @@ namespace: ftb-academy
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java8-multiarch@sha256:fe20affe55afbf0c4c8517e3b52a95d8fdb868db3f5115847b97ff1487583eb5"
+  newTag: "java8-multiarch@sha256:35d5dfa39d2281232f7702c858965981952d692bd2a397e92553cbbfa9a45b3f"
 
 resources:
 - ../../../base
