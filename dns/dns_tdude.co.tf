@@ -99,7 +99,7 @@ resource "cloudflare_dns_record" "soarin-ilo_tdude_co" {
 resource "cloudflare_dns_record" "stone_tdude_co-9998baa886c316c0567b2cfbd3865b9f" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "stone.tdude.co"
-  content = "158.69.211.121"
+  content = "158.69.200.227"
   type    = "A"
   ttl     = 1
   proxied = false
@@ -117,7 +117,7 @@ resource "cloudflare_dns_record" "vpn_tdude_co" {
 resource "cloudflare_dns_record" "tdude_co-1661589aaef2dd9259f07d22951c6f35" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "tdude.co"
-  content = "158.69.211.121"
+  content = "158.69.200.227"
   type    = "A"
   ttl     = 1
   proxied = false
@@ -126,7 +126,7 @@ resource "cloudflare_dns_record" "tdude_co-1661589aaef2dd9259f07d22951c6f35" {
 resource "cloudflare_dns_record" "www_tdude_co-87e4f41d905d3b6116f38c416dbbd036" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "www.tdude.co"
-  content = "158.69.211.121"
+  content = "158.69.200.227"
   type    = "A"
   ttl     = 1
   proxied = false
@@ -234,7 +234,7 @@ resource "cloudflare_dns_record" "monitor_lava_tdude_co" {
 resource "cloudflare_dns_record" "stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396b" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "stone.tdude.co"
-  content = "2607:5300:201:3100::7e8c"
+  content = "2607:5300:205:200::1:1407"
   type    = "AAAA"
   ttl     = 1
   proxied = false
@@ -243,7 +243,7 @@ resource "cloudflare_dns_record" "stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396
 resource "cloudflare_dns_record" "tdude_co-c65f52f200afd91efed739ab5122adf1" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "tdude.co"
-  content = "2607:5300:201:3100::7e8c"
+  content = "2607:5300:205:200::1:1407"
   type    = "AAAA"
   ttl     = 1
   proxied = false
@@ -306,7 +306,7 @@ resource "cloudflare_dns_record" "firestreak_storage_235_tdude_co-AAAA" {
 resource "cloudflare_dns_record" "www_tdude_co-110da07cb7c67be474675d1b2b7a6af6" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "www.tdude.co"
-  content = "2607:5300:201:3100::7e8c"
+  content = "2607:5300:205:200::1:1407"
   type    = "AAAA"
   ttl     = 1
   proxied = false

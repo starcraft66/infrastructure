@@ -12,10 +12,10 @@
   networking.useNetworkd = lib.mkDefault true;
 
   networking.interfaces."ens3" = let
-    ip4 = "158.69.211.121";
+    ip4 = "158.69.200.227";
     gateway4 = "158.69.192.1";
-    ip6 = "2607:5300:201:3100::7e8c";
-    gateway6 = "2607:5300:201:3100::1";
+    ip6 = "2607:5300:205:200::1:1407";
+    gateway6 = "2607:5300:205:200::1";
   in {
     tempAddress = "disabled";
     ipv4.addresses = [ { address = ip4; prefixLength = 32; } ];
