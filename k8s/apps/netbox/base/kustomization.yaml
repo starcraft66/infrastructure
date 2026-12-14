@@ -10,7 +10,7 @@ namespace: netbox
 helmCharts:
 - name: netbox
   releaseName: netbox
-  version: 8.4.5
+  version: 8.4.7
   repo: oci://ghcr.io/netbox-community/netbox-chart
   namespace: netbox
   skipTests: true
