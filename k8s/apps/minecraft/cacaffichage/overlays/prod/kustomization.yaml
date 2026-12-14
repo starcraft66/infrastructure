@@ -123,8 +123,9 @@ configMapGenerator:
   # Supposedly this should work: https://github.com/itzg/docker-minecraft-server/issues/1378#issuecomment-1380252586
   # Spiget: DiscordSRV (18494, external->discordsrv.com), LuckPerms (28140, hosted on Spiget CDN)
   - SPIGET_RESOURCES=18494,28140
-  # Modrinth: latest release compatible with VERSION + paper loader
-  - MODRINTH_PROJECTS=bluemap,multiverse-core,multiverse-inventories,multiverse-netherportals
+  # Modrinth: latest release compatible with VERSION + paper loader; Multiverse uses
+  # beta+ (most stable build, falling back to a beta when no release supports VERSION yet)
+  - MODRINTH_PROJECTS=bluemap,multiverse-core:beta+,multiverse-inventories:beta+,multiverse-netherportals:beta+
   # FallingOverride is only on CurseForge
   - MODS="https://mediafilez.forgecdn.net/files/3593/62/FallingOverride-1.18.1-1.0.jar"
 - name: discordsrv-config
