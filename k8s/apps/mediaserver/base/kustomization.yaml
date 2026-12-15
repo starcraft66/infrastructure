@@ -25,7 +25,7 @@ images:
 - name: plexinc/pms-docker
   digest: sha256:78be67b5a53da4ca21c9c78614486b9e54a39715f2c4eb558b451c7ff49e02ff
 - name: ghcr.io/linuxserver/radarr
-  digest: sha256:aadd795db4c32fd8a94afce373491d37e8030a1c876b845b5eb37f18e79b9bda
+  digest: sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
 - name: ghcr.io/linuxserver/sonarr
   digest: sha256:b1741c12b620ed9345bafd5b0266c28ac8c44b46a3ee8548ab0f15c501d54156
 - name: ghcr.io/linuxserver/lidarr
@@ -45,8 +45,8 @@ images:
 - name: ghcr.io/llukas22/jellyswarrm
   newTag: "1.0.0@sha256:d60beac8e488d47bad5bf3dad89ade0c33820b6c9ba7e2b3c02763825254271e"
 - name: ghcr.io/connorgallopo/tracearr
-  newTag: "3.3.0@sha256:37ddcc5b27d7be361148f9968d67f032d09d98fab7f6553a723c9889f6c69194"
+  newTag: "3.3.3@sha256:9c5e8eda9bf4e7578b5d46fc88a2d33394ec33aec29115d7aed5d18fc38f01cb"
 - name: timescale/timescaledb-ha
-  newTag: "pg18.7-ts2.32.3@sha256:861802f3d46d81490052e5a5f01be902ea4a276e90e7644164b13338483120b2"
+  newTag: "pg18.7-ts2.32.3@sha256:ebb821389902d579c8c9ed87d2b2e1b7c40e252acca45f4a3391a825ff81a0bd"
 - name: redis
   newTag: "8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
