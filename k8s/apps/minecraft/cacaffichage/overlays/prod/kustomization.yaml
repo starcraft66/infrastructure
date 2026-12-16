@@ -4,7 +4,7 @@ namespace: cacaffichage
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java25@sha256:9bbee43a27ee44b771d02958e5b759cc28efe59b8b6190be43b8ef0430ef625f"
+  newTag: "java25@sha256:045e9d2cf555c0b1d06eec8b9e5831886f3f711403ca89367dd8c910644abbe4"
 
 resources:
 - ../../../base
