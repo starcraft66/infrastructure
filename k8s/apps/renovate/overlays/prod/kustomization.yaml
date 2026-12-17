@@ -7,7 +7,7 @@ namespace: renovate
 
 images:
 - name: renovate/renovate
-  newTag: "45.38.0@sha256:a1ea1f30a26c3d3ae6fdfcaa1698d715a7c6edb11a20da25f72b29ad39475979"
+  newTag: "45.40.1@sha256:bac656e40a390af0a5d4f815989fba85cc08c15290f1f20b2430a0993871cb85"
 
 generators:
 - |-
