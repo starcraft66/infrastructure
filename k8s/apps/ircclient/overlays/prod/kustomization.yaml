@@ -24,4 +24,4 @@ images:
 - name: lscr.io/linuxserver/thelounge
   digest: sha256:934bbd3d6bcc8a7c689e56386982a5c3d525ef855ca4fd7926245fae64227577
 - name: lscr.io/linuxserver/znc
-  digest: sha256:c7beec7701f71c1dbb9616db0c59de468d69c4fe1101dc334585e588e0bbc5ce
+  digest: sha256:f8ac1b2b0fe1522763dcc9b5816e23bd1c4005b0435f872c87fe9cf10b7ebc9e
