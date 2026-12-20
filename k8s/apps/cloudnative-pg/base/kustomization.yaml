@@ -2,7 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/v1.31.0/releases/cnpg-1.31.0.yaml
-- resources/postgresql-system-trixie.yaml
+# Pinned to a commit; Renovate moves the pin as main advances (see renovate.json5).
+- https://github.com/cloudnative-pg/artifacts//image-catalogs-extensions?ref=1dcb937ec17afeb98acac332008e1e95f4634dee
 
 namespace: cnpg
 
