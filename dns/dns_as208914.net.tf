@@ -5,10 +5,10 @@ resource "cloudflare_zone" "as208914_net" {
   }
 }
 
-# Busted since V5
-# resource "cloudflare_zone_dnssec" "as208914_net_dnssec" {
-#   zone_id = cloudflare_zone.as208914_net.id
-# }
+resource "cloudflare_zone_dnssec" "as208914_net" {
+  zone_id = cloudflare_zone.as208914_net.id
+  status  = "active"
+}
 
 resource "cloudflare_dns_record" "lg_as208914_net-AAAA" {
   zone_id = cloudflare_zone.as208914_net.id

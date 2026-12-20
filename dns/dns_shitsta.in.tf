@@ -5,6 +5,11 @@ resource "cloudflare_zone" "shitsta_in" {
   }
 }
 
+resource "cloudflare_zone_dnssec" "shitsta_in" {
+  zone_id = cloudflare_zone.shitsta_in.id
+  status  = "active"
+}
+
 resource "cloudflare_dns_record" "shitsta_in-4f4799fae5fde1ad79648fc0d33c7df2" {
   zone_id = cloudflare_zone.shitsta_in.id
   name    = "shitsta.in"

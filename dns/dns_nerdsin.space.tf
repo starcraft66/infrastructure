@@ -5,6 +5,11 @@ resource "cloudflare_zone" "nerdsin_space" {
   }
 }
 
+resource "cloudflare_zone_dnssec" "nerdsin_space" {
+  zone_id = cloudflare_zone.nerdsin_space.id
+  status  = "active"
+}
+
 resource "cloudflare_dns_record" "turn_nerdsin_space-772814e8fbfef2c39c8977e269d3b3aa" {
   zone_id = cloudflare_zone.nerdsin_space.id
   name    = "turn.nerdsin.space"

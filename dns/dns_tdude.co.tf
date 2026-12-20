@@ -6,6 +6,11 @@ resource "cloudflare_zone" "tdude_co" {
   # id = "c802e5f57a27af705373d5d3570649f0"
 }
 
+resource "cloudflare_zone_dnssec" "tdude_co" {
+  zone_id = cloudflare_zone.tdude_co.id
+  status  = "active"
+}
+
 resource "cloudflare_dns_record" "cadvisor_bedrock_tdude_co" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "cadvisor.lava.tdude.co"
@@ -438,19 +443,6 @@ resource "cloudflare_dns_record" "tdude_co-7a0081a70287ca28d715fca5b75d14b8" {
   proxied  = false
 }
 
-resource "cloudflare_dns_record" "stone_tdude_co-2179ebef8a058bba0e28d359c8bea8ed" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  data = {
-    algorithm   = 1
-    fingerprint = "99A652A9513BBAF486A05DCF411D76F66363AE53"
-    type        = 1
-  }
-  type    = "SSHFP"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_dns_record" "stone_tdude_co-f7eab1022b4fa2ea46c02d454ec60fd9" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "stone.tdude.co"
@@ -464,27 +456,182 @@ resource "cloudflare_dns_record" "stone_tdude_co-f7eab1022b4fa2ea46c02d454ec60fd
   proxied = false
 }
 
-
-
-resource "cloudflare_dns_record" "stone_tdude_co-54891e7099e62a0309807495d5c2b331" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  data = {
-    algorithm   = 4
-    fingerprint = "9F8843F8F6525551397ED50C114F6E55964CA466"
-    type        = 1
-  }
-  type    = "SSHFP"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_dns_record" "stone_tdude_co-7355b626ba8aa8028c6871fa64f5dae9" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "stone.tdude.co"
   data = {
     algorithm   = 4
     fingerprint = "C2EBF70430B5CAB202C80D390A80C2A53859898055D81094B7ED3E386884926B"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+# SSHFP, SHA-256 only. git.tdude.co is GitLab (IPv6 :22, IPv4 :5001), not lava's sshd.
+resource "cloudflare_dns_record" "sshfp_git_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "git.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "5C0A604AF0ED68077DB860167D35AF1A6849483C3C03F75A86A0664524114184"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_git_ecdsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "git.tdude.co"
+  data = {
+    algorithm   = 3
+    fingerprint = "024C9C02EFB814E4E7D7F7560D0C03D759AC8693235F25165017EE4AA47524A1"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_git_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "git.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "7FA2DD01D4E85FBB0DBC55F010FE48CA38346BFFCE690DA98A25C07B4DAB5AB7"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_lava_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "lava.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "B861E8783493D4BEA835DECA90D4E2BFA81397BA1D5DE4648E6E781C28A0B835"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_lava_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "lava.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "92E1DBE0578D67C9FB8B59E526D87BB7197DA95FEE72B79614D0335BEAD26395"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_sassaflash_235_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "sassaflash.235.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "B7F47ED7D89117FD031045D106B62C421B60158BDF3A9F6A62DD3D3D80EFD4B8"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_sassaflash_235_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "sassaflash.235.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "F4855EA1C61F43E8DBCD3329462D16E22826004C9D890F4DDDD599A131D09B58"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_soarin_235_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "soarin.235.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "A07834C86B60EA862BE0C47688153CCCA68533A98687EAFDA30B2258959AA75F"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_soarin_235_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "soarin.235.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "1385661016675F24755421360D2D440DFD84C190397E68789036F412BA48D61C"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_spike_305_1700_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "spike.305-1700.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "AC903010962C11990DFC07E34337DA13D99F7C841053751D14DCE854210AFEB8"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_spike_305_1700_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "spike.305-1700.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "867A2C6B3F903E52D67BD71D3BC6924B635F438668F1894CE18AD73CD5F75F78"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_stormfeather_235_rsa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "stormfeather.235.tdude.co"
+  data = {
+    algorithm   = 1
+    fingerprint = "DCB6EE8E9B34B45478E94CBB1FCF18A8C4923CEB660953315ADB8E551E8F45E6"
+    type        = 2
+  }
+  type    = "SSHFP"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "sshfp_stormfeather_235_ed25519" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "stormfeather.235.tdude.co"
+  data = {
+    algorithm   = 4
+    fingerprint = "E923A179B979AD7980F4D97DF6415F3735791F8A4DED149EBEA992D79C69001E"
     type        = 2
   }
   type    = "SSHFP"
