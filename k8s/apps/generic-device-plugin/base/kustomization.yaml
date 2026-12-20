@@ -2,6 +2,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ./resources/namespace.yaml
-- https://raw.githubusercontent.com/squat/generic-device-plugin/main/manifests/generic-device-plugin.yaml
+# Pinned to a release tag: the manifest on main changes without notice.
+- https://raw.githubusercontent.com/squat/generic-device-plugin/0.3.0/manifests/generic-device-plugin.yaml
 
 namespace: generic-device-plugin
+
+images:
+- name: squat/generic-device-plugin
+  newTag: 0.3.0
+  digest: sha256:6c3365006b4319e95ee76fd3bf0fab3230262843d4b6643575533b407756c598
