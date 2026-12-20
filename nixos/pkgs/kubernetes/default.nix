@@ -17,6 +17,7 @@ let
     { version = "1.35.1"; hash = "sha256-Y5ixQgAdtMBUs/nfPOOdu4pp9uOh/Cr57HO/Owf7PwI="; }
     { version = "1.36.1"; hash = "sha256-QG2zFaFtGXoWIlyp3hVBRU+OHre/6vWcvijUe1DdjIo="; }
     { version = "1.37.0"; hash = "sha256-irRDtPf+bk2uQ/QOcAXzYcrm/0pys/e4M5ITyL6omqs="; }
+    { version = "1.38.0"; hash = "sha256-6ozOr5Ml3HMrfA3YD0Qhfaxw9RvDxdB0eE2Aad3eoUo="; }
     # ... add other versions with their hashes
   ];
 
