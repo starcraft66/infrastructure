@@ -1,7 +1,0 @@
-# The DaemonSet was first created with client-side `kubectl apply` and
-# `privileged: true`. Server-side apply leaves fields it doesn't own in place,
-# so set this explicitly: the upstream manifest's
-# `allowPrivilegeEscalation: false` is invalid alongside `privileged: true`.
-- op: add
-  path: /spec/template/spec/containers/0/securityContext/privileged
-  value: false

@@ -13,10 +13,3 @@ patches:
     kind: DaemonSet
     name: generic-device-plugin
     namespace: generic-device-plugin
-- path: ./patches/unprivileged.yaml
-  target:
-    group: apps
-    version: v1
-    kind: DaemonSet
-    name: generic-device-plugin
-    namespace: generic-device-plugin
