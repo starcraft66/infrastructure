@@ -6,7 +6,29 @@
             "enabled": true,
         },
     },
+    "kubernetes": {
+        "description": "Only the in-repo CNPG ClusterImageCatalog; everything else is covered by kustomize images:",
+        "managerFilePatterns": [
+            "/^k8s\\/apps\\/cloudnative-pg\\/base\\/resources\\/.+\\.yaml$/",
+        ],
+    },
     "packageRules": [
+        {
+            "description": "CNPG catalog: each entry is tied to its `major:` field, so only minor and digest updates may change it; a Postgres major upgrade is a deliberate imageCatalogRef change",
+            "matchFileNames": ["k8s/apps/cloudnative-pg/base/resources/**"],
+            "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+            "matchUpdateTypes": ["major"],
+            "enabled": false,
+        },
+        {
+            "description": "CNPG catalog image bumps roll every Postgres cluster on both k8s clusters",
+            "matchFileNames": ["k8s/apps/cloudnative-pg/base/resources/**"],
+            "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+            "groupName": "cnpg postgresql images",
+            "prBodyNotes": [
+                "Merging restarts every CNPG cluster. Weekly rebuilds of the same tag change bundled extensions (pgvector 1.0.0 broke Immich v3 this way), so check extension versions in the new image before merging."
+            ],
+        },
         {
             "description": "Pin docker image digests in kustomize images: (floating tags are rebuilt on base image updates without a version bump)",
             "matchManagers": [
