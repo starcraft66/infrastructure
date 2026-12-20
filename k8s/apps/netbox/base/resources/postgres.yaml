@@ -4,6 +4,13 @@ metadata:
   name: netbox-postgres
 spec:
   instances: 3
+  # Promote an already-updated replica on rolling updates instead of restarting
+  # the primary in place (single-instance clusters fall back to a restart).
+  primaryUpdateMethod: switchover
+  # Skip smart shutdown: pooled clients (Ecto, node-postgres, Django) never
+  # disconnect on their own, so it always burned the full timeout. Explicit
+  # because pre-1.31 operators persisted the old 180s default into each spec.
+  smartShutdownTimeout: 0
   imageCatalogRef:
     apiGroup: postgresql.cnpg.io
     kind: ClusterImageCatalog
