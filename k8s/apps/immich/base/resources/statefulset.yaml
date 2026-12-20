@@ -67,7 +67,14 @@ spec:
         volumeMounts:
         - name: uploads
           mountPath: /usr/src/app/upload
+        # v4+: ephemeral, re-downloadable data (reverse-geocoding first); upstream
+        # wants it on fast local storage rather than the NFS uploads volume.
+        - name: cache
+          mountPath: /cache
       volumes:
       - name: uploads
         persistentVolumeClaim:
           claimName: immich-uploads
+      - name: cache
+        emptyDir:
+          sizeLimit: 5Gi
