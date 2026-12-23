@@ -9,7 +9,7 @@ resources:
 
 images:
 - name: photoprism/photoprism
-  newTag: "261029@sha256:9409cf8e5a6ebcbe3170d14537556cbc20997aaa307096d6eeedbfc5eeef6719"
+  newTag: "261223@sha256:36c7e41be3a4acb6270e69c47613520cb3a6fd3938c118291d3c3203404bfb46"
 
 generators:
 - |-
