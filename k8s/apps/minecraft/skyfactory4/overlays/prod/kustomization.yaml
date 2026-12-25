@@ -4,7 +4,7 @@ namespace: skyfactory4
 
 images:
 - name: itzg/minecraft-server
-  newTag: "java8-multiarch@sha256:fe34ca780d73deaf39199b55080336bf0eeca798fa91c19a45a595d0b9b9d2e4"
+  newTag: "java8-multiarch@sha256:df2ef68702447f2f2270cbe0a61d1058c7291a4d3afd81a0bd3a7110b8de592d"
 
 resources:
 - ../../../base
