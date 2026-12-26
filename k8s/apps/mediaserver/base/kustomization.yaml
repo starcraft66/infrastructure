@@ -25,28 +25,28 @@ images:
 - name: plexinc/pms-docker
   digest: sha256:78be67b5a53da4ca21c9c78614486b9e54a39715f2c4eb558b451c7ff49e02ff
 - name: ghcr.io/linuxserver/radarr
-  digest: sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+  digest: sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d
 - name: ghcr.io/linuxserver/sonarr
-  digest: sha256:cc6192b35a9e29b784f7ea5f5d0aed048efbecc31289283c502814c51cb56ec7
+  digest: sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
 - name: ghcr.io/linuxserver/lidarr
-  digest: sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
+  digest: sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d
 - name: ghcr.io/linuxserver/prowlarr
-  newTag: develop@sha256:05639b894bc17e270df15fbce5b70a4502ccf4afd72e0c000c72dbb57ae35c40
+  newTag: develop@sha256:cd3767f6cae661fe37afca3d9b803b72a1eecd202dcd7186f4c0069fb578266a
 - name: ghcr.io/autobrr/qui
-  newTag: v1.39.0@sha256:3ad3ceb59fafe6789d7081eb88790c8a9a33d49b7dc868103639bf5c9edf7064
+  newTag: v1.40.0@sha256:5f84882afaa8ae814b9284355a9dc9858c56b10b5eed0bf174ac8d9143a673d8
 - name: qbittorrentofficial/qbittorrent-nox
-  newTag: 5.3.1-1@sha256:e1f616788e97894585e831da5a104aa09c6d91526fd00d5d931fff047dc3d8bf
+  newTag: 5.3.2-1@sha256:6b5e82f11632e54ac0392b666f5592cdedfe2d4372eb55a02dcf35f906a12643
 - name: ghcr.io/seerr-team/seerr
   newTag: v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
 - name: ghcr.io/wizarrrr/wizarr
-  newTag: "v2026.12.1@sha256:e35f3a120ccf109eaebb40387b582131284064f3c59937c82d02c46ec80c3ea4"
+  newTag: "v2026.12.2@sha256:a497812475c84a8949f225f316f312674fdfc43a77943b1ce12f461f37051446"
 - name: ghcr.io/jellyfin/jellyfin
   newTag: "12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
 - name: ghcr.io/llukas22/jellyswarrm
   newTag: "1.0.0@sha256:d60beac8e488d47bad5bf3dad89ade0c33820b6c9ba7e2b3c02763825254271e"
 - name: ghcr.io/connorgallopo/tracearr
-  newTag: "3.3.3@sha256:9c5e8eda9bf4e7578b5d46fc88a2d33394ec33aec29115d7aed5d18fc38f01cb"
+  newTag: "3.4.0@sha256:e40dd4576ff3278f8b2d134a7587745ecabce5d934780b5edb507da2dc47acea"
 - name: timescale/timescaledb-ha
-  newTag: "pg18.7-ts2.32.3@sha256:b565ea08168412e8bfce96be1a3350d4a9c90ff74e4cc109bccc69c7e6062028"
+  newTag: "pg18.7-ts2.32.3@sha256:cc6bd9c12357c7434219f0be607d7731fe19a68e529d1d97ac58077505ab1067"
 - name: redis
   newTag: "8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
