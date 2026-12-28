@@ -60,7 +60,9 @@ resource "oci_core_subnet" "vcn_pod_subnet" {
   compartment_id = var.compartment_id
   vcn_id         = module.vcn.vcn_id
   cidr_block     = "10.233.194.0/24"
-  route_table_id = module.vcn.ig_route_id
+  # Pods have no public IPv4, so IPv4 egress needs the NAT gateway. IPv6 (GUA)
+  # still goes out through the internet gateway.
+  route_table_id = module.vcn.ipv6_nat_route_id
   security_list_ids = [
     oci_core_security_list.pod_subnet_sl.id
   ]
