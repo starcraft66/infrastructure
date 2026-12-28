@@ -19,6 +19,8 @@ module "vcn" {
   # Gateways
   create_internet_gateway      = true
   create_nat_gateway           = true
+  # Stable egress address for pods (SPF and reverse DNS for outbound mail)
+  nat_gateway_public_ip_id     = "RESERVED"
   create_service_gateway       = true
   internet_gateway_route_rules = null
   nat_gateway_route_rules      = null
