@@ -12,5 +12,16 @@ patches:
     apiVersion: monitoring.coreos.com/v1
     kind: ServiceMonitor
     metadata: {name: any}
-# The Cloudflare token is applied separately, from the prod overlay's secret:
-# sops -d ../prod/secrets/cloudflare-api-token.yaml | kubectl apply -n cert-manager -f -
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/cloudflare-api-token.yaml

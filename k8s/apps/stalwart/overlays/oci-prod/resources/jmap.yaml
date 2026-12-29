@@ -23,6 +23,9 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: jmap
+  # Uncomment at cutover (external-dns runs with --dry-run until then)
+  # annotations:
+  #   external-dns.alpha.kubernetes.io/target: "147.15.151.36"
 spec:
   parentRefs:
   - {group: gateway.networking.k8s.io, kind: ListenerSet, name: jmap, sectionName: https}

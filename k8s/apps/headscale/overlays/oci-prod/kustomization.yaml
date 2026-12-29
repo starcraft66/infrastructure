@@ -4,3 +4,16 @@ namespace: headscale
 resources:
 - ../../base
 - ./resources/routes.yaml
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/noise.yaml

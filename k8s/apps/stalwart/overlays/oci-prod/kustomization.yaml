@@ -16,3 +16,16 @@ patches:
       path: /spec/template/spec/volumes/-
       value: {name: tls, secret: {secretName: stalwart-tls}}
 # secrets/ is applied separately: sops -d secrets/admin.yaml | kubectl apply -f -
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/admin.yaml
