@@ -26,6 +26,9 @@ spec:
         - name: SCRIPT
           valueFrom:
             configMapKeyRef: {name: longhorn-volume-mounter, key: attach-volume.sh}
+        resources:
+          requests: {cpu: 10m, memory: 64Mi}
+          limits: {memory: 256Mi}
       containers:
       - name: mount
         image: docker.io/library/busybox:1.36
@@ -42,3 +45,4 @@ spec:
           periodSeconds: 30
         resources:
           requests: {cpu: 5m, memory: 16Mi}
+          limits: {memory: 128Mi}

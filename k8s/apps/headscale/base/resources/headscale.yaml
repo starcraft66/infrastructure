@@ -28,9 +28,14 @@ spec:
         runAsUser: 65532
         runAsGroup: 65532
         fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
       containers:
       - name: headscale
         image: docker.io/headscale/headscale
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+          readOnlyRootFilesystem: true
         args: [serve]
         ports:
         - {name: http, containerPort: 8080}

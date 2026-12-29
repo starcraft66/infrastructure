@@ -11,4 +11,4 @@ configMapGenerator:
 images:
 # Must match the version that wrote the database
 - name: docker.io/headscale/headscale
-  newTag: 0.29.8
+  newTag: "0.29.8@sha256:0083ca72eb558f55f79d40bcb2a63d9bd287b8618ccef20bf1e180697d175b25"

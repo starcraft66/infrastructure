@@ -23,6 +23,9 @@ spec:
       initContainers:
       - name: claim-in-oci
         image: ghcr.io/oracle/oci-cli:20261223
+        resources:
+          requests: {cpu: 10m, memory: 64Mi}
+          limits: {memory: 256Mi}
         command: [bash, /scripts/claim-addresses.sh]
         env:
         - {name: PRIVATE_IP, value: 10.233.192.25}
@@ -33,6 +36,9 @@ spec:
         - {name: scripts, mountPath: /scripts, readOnly: true}
       - name: claim-mail-addresses
         image: docker.io/nicolaka/netshoot:v0.14
+        resources:
+          requests: {cpu: 10m, memory: 64Mi}
+          limits: {memory: 256Mi}
         command: ["sh", "-ec"]
         args:
         - |

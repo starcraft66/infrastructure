@@ -11,4 +11,4 @@ configMapGenerator:
   - default.conf=./resources/nginx.conf
 images:
 - name: docker.io/nginxinc/nginx-unprivileged
-  newTag: stable-alpine
+  newTag: "stable-alpine@sha256:4d831b13e3a78d153ba888f43a784a519944cb8f65a0fad07219a42e5db59456"

@@ -11,9 +11,16 @@ spec:
       labels: {app: bulwark}
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile: {type: RuntimeDefault}
       containers:
       - name: webmail
         image: ghcr.io/bulwarkmail/webmail
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
         ports:
         - {name: http, containerPort: 3000}
         env:

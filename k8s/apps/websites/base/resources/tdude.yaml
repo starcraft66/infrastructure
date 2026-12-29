@@ -25,9 +25,17 @@ spec:
       labels: {app: site-tdude}
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        seccompProfile: {type: RuntimeDefault}
       containers:
       - name: nginx
         image: docker.io/nginxinc/nginx-unprivileged
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: [ALL]}
+          readOnlyRootFilesystem: true
         ports:
         - {name: http, containerPort: 8080}
         readinessProbe:
@@ -38,6 +46,7 @@ spec:
         volumeMounts:
         - {name: files, mountPath: /srv, readOnly: true}
         - {name: config, mountPath: /etc/nginx/conf.d, readOnly: true}
+        - {name: tmp, mountPath: /tmp}
       volumes:
       - name: files
         persistentVolumeClaim:
@@ -45,6 +54,8 @@ spec:
       - name: config
         configMap:
           name: nginx-site
+      - name: tmp
+        emptyDir: {sizeLimit: 32Mi}
 ---
 apiVersion: v1
 kind: Service

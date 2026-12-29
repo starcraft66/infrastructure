@@ -13,6 +13,12 @@ configMapGenerator:
   - mount-volume.sh=./resources/mount-volume.sh
   - attach-volume.sh=./resources/attach-volume.sh
 
+images:
+- name: ghcr.io/oracle/oci-cli
+  newTag: "20261223@sha256:0a5d9e64308013ab44267239f4e31a0d4e2a36238b4dcb38d55aca18dfcdf55a"
+- name: docker.io/library/busybox
+  newTag: "1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662"
+
 helmCharts:
 - name: longhorn
   releaseName: longhorn
