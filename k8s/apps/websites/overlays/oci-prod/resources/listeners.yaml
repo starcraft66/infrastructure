@@ -1,0 +1,45 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: websites
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-gateway
+    namespace: envoy-gateway
+  listeners:
+  - name: www-tdude
+    hostname: www.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: tdude-tls}
+  - name: tdude
+    hostname: tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: tdude-tls}
+  - name: www-shitsta
+    hostname: www.shitsta.in
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: shitsta-tls}
+  - name: shitsta
+    hostname: shitsta.in
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: shitsta-tls}

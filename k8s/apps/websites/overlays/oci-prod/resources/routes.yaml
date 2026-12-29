@@ -1,0 +1,62 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tdude
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: websites, sectionName: www-tdude}
+  hostnames: [www.tdude.co]
+  rules:
+  - backendRefs:
+    - {name: site-tdude, port: 80}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: tdude-apex
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: websites, sectionName: tdude}
+  hostnames: [tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {hostname: www.tdude.co, statusCode: 301}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shitsta
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: websites, sectionName: www-shitsta}
+  hostnames: [www.shitsta.in]
+  rules:
+  - backendRefs:
+    - {name: site-shitsta, port: 80}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shitsta-apex
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: websites, sectionName: shitsta}
+  hostnames: [shitsta.in]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {hostname: www.shitsta.in, statusCode: 301}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: to-https
+spec:
+  parentRefs:
+  - {name: envoy-gateway, namespace: envoy-gateway, sectionName: http}
+  hostnames: [www.tdude.co, tdude.co, www.shitsta.in, shitsta.in]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {scheme: https, statusCode: 301}

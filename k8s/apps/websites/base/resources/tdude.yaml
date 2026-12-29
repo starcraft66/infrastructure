@@ -1,0 +1,57 @@
+# Placeholder until the site has a container image: the files live on the volume
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: site-tdude
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site-tdude
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: site-tdude}
+  template:
+    metadata:
+      labels: {app: site-tdude}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: nginx
+        image: docker.io/nginxinc/nginx-unprivileged
+        ports:
+        - {name: http, containerPort: 8080}
+        readinessProbe:
+          tcpSocket: {port: http}
+        resources:
+          requests: {cpu: 5m, memory: 16Mi}
+          limits: {memory: 64Mi}
+        volumeMounts:
+        - {name: files, mountPath: /srv, readOnly: true}
+        - {name: config, mountPath: /etc/nginx/conf.d, readOnly: true}
+      volumes:
+      - name: files
+        persistentVolumeClaim:
+          claimName: site-tdude
+      - name: config
+        configMap:
+          name: nginx-site
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site-tdude
+spec:
+  selector:
+    app: site-tdude
+  ports:
+  - {name: http, port: 80, targetPort: http}

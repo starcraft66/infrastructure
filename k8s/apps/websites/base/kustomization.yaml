@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: websites
+resources:
+- ./resources/namespace.yaml
+- ./resources/tdude.yaml
+- ./resources/shitsta.yaml
+configMapGenerator:
+- name: nginx-site
+  files:
+  - default.conf=./resources/nginx.conf
+images:
+- name: docker.io/nginxinc/nginx-unprivileged
+  newTag: stable-alpine

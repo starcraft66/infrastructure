@@ -1,0 +1,57 @@
+# Placeholder until the site has a container image: the files live on the volume
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: site-shitsta
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site-shitsta
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: site-shitsta}
+  template:
+    metadata:
+      labels: {app: site-shitsta}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: nginx
+        image: docker.io/nginxinc/nginx-unprivileged
+        ports:
+        - {name: http, containerPort: 8080}
+        readinessProbe:
+          tcpSocket: {port: http}
+        resources:
+          requests: {cpu: 5m, memory: 16Mi}
+          limits: {memory: 64Mi}
+        volumeMounts:
+        - {name: files, mountPath: /srv, readOnly: true}
+        - {name: config, mountPath: /etc/nginx/conf.d, readOnly: true}
+      volumes:
+      - name: files
+        persistentVolumeClaim:
+          claimName: site-shitsta
+      - name: config
+        configMap:
+          name: nginx-site
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: site-shitsta
+spec:
+  selector:
+    app: site-shitsta
+  ports:
+  - {name: http, port: 80, targetPort: http}
