@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: stalwart
+resources:
+- ./resources/namespace.yaml
+- ./resources/statefulset.yaml
+- ./resources/service.yaml
+configMapGenerator:
+- name: stalwart-config
+  files:
+  - config.json=./resources/config.json
+- name: stalwart-scripts
+  files:
+  - claim-addresses.sh=./resources/claim-addresses.sh
+images:
+- name: docker.io/stalwartlabs/stalwart
+  newTag: v1

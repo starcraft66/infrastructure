@@ -1,0 +1,14 @@
+# Inbound arrives through the shared Envoy Gateway, so this stays in-cluster
+apiVersion: v1
+kind: Service
+metadata:
+  name: stalwart
+spec:
+  ipFamilyPolicy: RequireDualStack
+  ipFamilies: [IPv4, IPv6]
+  selector:
+    app: stalwart
+  ports:
+  - {name: smtp, port: 25, targetPort: smtp}
+  - {name: submissions, port: 465, targetPort: submissions}
+  - {name: imaps, port: 993, targetPort: imaps}

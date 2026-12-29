@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: stalwart
+resources:
+- ../../base
+- ./resources/routes.yaml
+- ./resources/certificate.yaml
+patches:
+- target: {kind: StatefulSet, name: stalwart}
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value: {name: tls, mountPath: /etc/stalwart-tls, readOnly: true}
+    - op: add
+      path: /spec/template/spec/volumes/-
+      value: {name: tls, secret: {secretName: stalwart-tls}}
+# secrets/ is applied separately: sops -d secrets/admin.yaml | kubectl apply -f -
