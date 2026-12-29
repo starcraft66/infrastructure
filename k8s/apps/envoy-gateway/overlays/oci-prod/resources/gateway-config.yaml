@@ -1,0 +1,42 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: proxy-config
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      # Stalwart reads the port from the PROXY header and only treats port 25
+      # as inbound MX, so Envoy has to listen on the real port numbers
+      useListenerPortAsContainerPort: true
+      envoyDeployment:
+        replicas: 2
+        pod:
+          securityContext:
+            sysctls:
+            - {name: net.ipv4.ip_unprivileged_port_start, value: "0"}
+          topologySpreadConstraints:
+          - maxSkew: 1
+            topologyKey: kubernetes.io/hostname
+            whenUnsatisfiable: ScheduleAnyway
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: envoy
+                app.kubernetes.io/component: proxy
+                app.kubernetes.io/managed-by: envoy-gateway
+      envoyPDB:
+        maxUnavailable: 1
+      envoyService:
+        # Preserves the sender's address, which spam filtering depends on
+        externalTrafficPolicy: Local
+        annotations:
+          oci.oraclecloud.com/load-balancer-type: "nlb"
+          oci.oraclecloud.com/reserved-ips: "147.15.151.36"
+          oci-network-load-balancer.oraclecloud.com/is-preserve-source: "true"
+          oci-network-load-balancer.oraclecloud.com/security-list-management-mode: "None"
+        patch:
+          value:
+            spec:
+              ipFamilies: [IPv4, IPv6]
+              ipFamilyPolicy: RequireDualStack
+  ipFamily: DualStack

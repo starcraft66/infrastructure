@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../base
+- ./resources/gateway-config.yaml
+
+namespace: envoy-gateway
+
+patches:
+# Mail shares the one free network load balancer with web traffic
+- target:
+    kind: Gateway
+    name: envoy-gateway
+  patch: |-
+    - op: add
+      path: /spec/listeners/-
+      value: {name: smtp, protocol: TCP, port: 25, allowedRoutes: {namespaces: {from: All}}}
+    - op: add
+      path: /spec/listeners/-
+      value: {name: submissions, protocol: TCP, port: 465, allowedRoutes: {namespaces: {from: All}}}
+    - op: add
+      path: /spec/listeners/-
+      value: {name: imaps, protocol: TCP, port: 993, allowedRoutes: {namespaces: {from: All}}}
+# The base's demo echo app is not wanted here
+- patch: |-
+    $patch: delete
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata: {name: http-200-deployment}
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata: {name: http-200-svc}
