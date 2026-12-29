@@ -45,7 +45,7 @@ locals {
     s if(
       length(regexall("Oracle-Linux-8", s.source_name)) > 0 &&
       length(regexall("aarch64", s.source_name)) > 0 &&
-      length(regexall(local.k8s_version_bare, s.source_name)) > 0
+      length(regexall("OKE-${replace(local.k8s_version_bare, ".", "\\.")}-", s.source_name)) > 0
     )
   ]
   node_image_id = local.oke_images[0].image_id
@@ -83,7 +83,7 @@ resource "oci_containerengine_node_pool" "k8s_node_pool" {
   node_source_details {
     source_type             = "IMAGE"
     image_id                = local.node_image_id
-    boot_volume_size_in_gbs = 100
+    boot_volume_size_in_gbs = 50
   }
   initial_node_labels {
     key   = "name"
