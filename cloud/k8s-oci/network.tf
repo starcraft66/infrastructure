@@ -237,6 +237,21 @@ resource "oci_core_security_list" "public_subnet_sl" {
       max = 6443
     }
   }
+
+  # Ingress: mail through the network load balancer (SMTP, submissions, IMAPS)
+  dynamic "ingress_security_rules" {
+    for_each = setproduct(["0.0.0.0/0", "::/0"], [25, 465, 993])
+    content {
+      stateless   = false
+      source      = ingress_security_rules.value[0]
+      source_type = "CIDR_BLOCK"
+      protocol    = "6"
+      tcp_options {
+        min = ingress_security_rules.value[1]
+        max = ingress_security_rules.value[1]
+      }
+    }
+  }
 }
 
 # Pod subnet security list (VCN-Native pod networking)

@@ -923,3 +923,85 @@ resource "cloudflare_dns_record" "pg_305-1700-AAAA" {
   ttl     = 1
   proxied = false
 }
+
+# Mail on OCI (cloud/k8s-oci). oci.tdude.co is a test mail domain; tdude.co
+# itself is still served by stone.
+resource "cloudflare_dns_record" "k8s_oci_outbound_tdude_co_a" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "k8s-oci-outbound.tdude.co"
+  content = "170.9.37.188"
+  type    = "A"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "k8s_oci_outbound_tdude_co_aaaa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "k8s-oci-outbound.tdude.co"
+  content = "2603:c023:4002:e900:0:4cfa:a7b5:7514"
+  type    = "AAAA"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "mx_tdude_co_a" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "mx.tdude.co"
+  content = "147.15.151.36"
+  type    = "A"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "oci_tdude_co_mx" {
+  zone_id  = cloudflare_zone.tdude_co.id
+  name     = "oci.tdude.co"
+  content  = "mx.tdude.co"
+  type     = "MX"
+  priority = 10
+  ttl      = 1
+}
+
+resource "cloudflare_dns_record" "oci_tdude_co_spf" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "oci.tdude.co"
+  content = "v=spf1 ip4:170.9.37.188 ip6:2603:c023:4002:e900:0:4cfa:a7b5:7514 -all"
+  type    = "TXT"
+  ttl     = 1
+}
+
+resource "cloudflare_dns_record" "mx_tdude_co_aaaa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "mx.tdude.co"
+  content = "2603:c023:4002:e901:0:af8b:bc3b:1b6c"
+  type    = "AAAA"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "oci_dkim_v1_ed25519_20261228" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "v1-ed25519-20261228._domainkey.oci.tdude.co"
+  content = "\"v=DKIM1; k=ed25519; h=sha256; p=jOMb+hStHCfGQYFManwb8jUqVPnGEozj3fMsAk7E1ag=\""
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "oci_dkim_v1_rsa_20261228" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "v1-rsa-20261228._domainkey.oci.tdude.co"
+  content = "\"v=DKIM1; k=rsa; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyPGSBZKvSaCjyj7Hv3HJ0BS2d68JHZCy/MbqIT0RIwbe2jEcpDN0yN0ifqGiLgm4xJCztvxR3DeqfSyi4nBCOHuWpM1FiW36IORKFL327x66tf29wxBdH1cQHL90oxtZ4HH3mNcaQF3+gU+gOJ1+KEDCtYxu8wo1cdA8ev2PmGwSpKjmljE5rCE\" \"Q2d7Sp/PBUJTcNhsm6gULInKYzXHQQpYcY6AIDb0mxxQK/mvopfyZMZOJwcmwlKn0PDncRWZsW/xJCqYHvTADJhGWxB2V5OFQ/mrcsql50VYJm2s81Ft3qmH1AabXCIDK8CgffQWf2/TLnaVZcvFPr10GAm8ZJQIDAQAB\""
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "oci_tdude_co_dmarc" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "_dmarc.oci.tdude.co"
+  content = "\"v=DMARC1; p=reject\""
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}
