@@ -1,0 +1,8 @@
+# TLS ends at Envoy Gateway
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmd-params-cm
+  namespace: argocd
+data:
+  server.insecure: "true"

@@ -1,0 +1,46 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+# Non-HA, like 305-1700
+- ../../305-1700-base
+- ./resources/project.yaml
+- ./resources/applications.yaml
+- ./resources/routes.yaml
+
+namespace: argocd
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/deploy-pgp-key.yaml
+  - ./secrets/argocd-secret-patch.yaml
+
+configMapGenerator:
+- name: argocd-rbac-cm
+  behavior: merge
+  literals:
+  # Any Google account can sign in, so nobody gets anything by default
+  - policy.default=""
+  - scopes="[email]"
+  files:
+  - policy.csv=files/policy.csv
+
+patches:
+- path: ./patches/argocd-cm-patch.yaml
+- path: ./patches/argocd-cmd-params-patch.yaml
+# No Prometheus operator on this cluster
+- target: {kind: ServiceMonitor}
+  patch: |-
+    $patch: delete
+    apiVersion: monitoring.coreos.com/v1
+    kind: ServiceMonitor
+    metadata: {name: any}

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+data:
+  url: https://gitops.oci.tdude.co
+  repositories: |
+    - url: https://git.tdude.co/tristan/infrastructure.git
+  # --enable-helm: several apps here render Helm charts through kustomize
+  kustomize.buildOptions: "--enable-alpha-plugins --enable-exec --enable-helm"
+  # Stopgap until this cluster has its own identity provider
+  oidc.config: |
+    name: Google
+    issuer: https://accounts.google.com
+    clientID: $oidc.google.clientId
+    clientSecret: $oidc.google.clientSecret
+    requestedScopes:
+    - openid
+    - profile
+    - email
