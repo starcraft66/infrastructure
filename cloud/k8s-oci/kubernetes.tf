@@ -85,6 +85,12 @@ resource "oci_containerengine_node_pool" "k8s_node_pool" {
     image_id                = local.node_image_id
     boot_volume_size_in_gbs = 50
   }
+  # Lets Longhorn create its disk on replacement nodes
+  initial_node_labels {
+    key   = "node.longhorn.io/create-default-disk"
+    value = "true"
+  }
+
   initial_node_labels {
     key   = "name"
     value = "k8s-cluster"

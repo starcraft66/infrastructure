@@ -1,0 +1,49 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: longhorn-system
+
+resources:
+- ./resources/namespace.yaml
+- ./resources/volume-mounter.yaml
+
+configMapGenerator:
+- name: longhorn-volume-mounter
+  files:
+  - mount-volume.sh=./resources/mount-volume.sh
+  - attach-volume.sh=./resources/attach-volume.sh
+
+helmCharts:
+- name: longhorn
+  releaseName: longhorn
+  version: 1.13.1
+  repo: https://charts.longhorn.io
+  namespace: longhorn-system
+  includeCRDs: true
+  skipHooks: true
+  valuesInline:
+    preUpgradeChecker:
+      jobEnabled: false
+    persistence:
+      # OKE keeps oci-bv as the default class, so claims name "longhorn"
+      defaultClass: false
+      defaultClassReplicaCount: 2
+    defaultSettings:
+      defaultDataPath: /var/mnt/longhorn
+      createDefaultDiskLabeledNodes: true
+      defaultReplicaCount: 2
+      # Long enough to replace a node and reattach its volume before
+      # Longhorn gives up on the replica there
+      replicaReplenishmentWaitInterval: 3600
+      # Dedicated volumes, so little needs holding back
+      storageReservedPercentageForDefaultDisk: 5
+      storageMinimalAvailablePercentage: 10
+      upgradeChecker: false
+      allowCollectingLonghornUsageMetrics: false
+    csi:
+      attacherReplicaCount: 2
+      provisionerReplicaCount: 2
+      resizerReplicaCount: 2
+      snapshotterReplicaCount: 2
+    longhornUI:
+      replicas: 1
