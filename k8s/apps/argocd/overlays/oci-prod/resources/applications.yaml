@@ -1,4 +1,4 @@
-# Synced by hand until each diff is clean; nothing is ever pruned automatically
+# Synced automatically; nothing is ever pruned or self-healed
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -16,6 +16,7 @@ spec:
     targetRevision: master
     path: k8s/apps/argocd/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -38,6 +39,7 @@ spec:
     targetRevision: master
     path: k8s/apps/gateway-api/base
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -60,6 +62,7 @@ spec:
     targetRevision: master
     path: k8s/apps/cert-manager/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -82,6 +85,7 @@ spec:
     targetRevision: master
     path: k8s/apps/envoy-gateway/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -104,6 +108,7 @@ spec:
     targetRevision: master
     path: k8s/apps/external-dns/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -126,6 +131,7 @@ spec:
     targetRevision: master
     path: k8s/apps/longhorn/base
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -148,6 +154,7 @@ spec:
     targetRevision: master
     path: k8s/apps/stalwart/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -170,6 +177,7 @@ spec:
     targetRevision: master
     path: k8s/apps/websites/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -192,6 +200,7 @@ spec:
     targetRevision: master
     path: k8s/apps/headscale/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -214,6 +223,7 @@ spec:
     targetRevision: master
     path: k8s/apps/tor-operator/base
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -236,6 +246,7 @@ spec:
     targetRevision: master
     path: k8s/apps/onion/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
@@ -258,6 +269,7 @@ spec:
     targetRevision: master
     path: k8s/apps/bulwark/overlays/oci-prod
   syncPolicy:
+    automated: {}
     syncOptions:
     - ServerSideApply=true
     - SkipDryRunOnMissingResource=true
