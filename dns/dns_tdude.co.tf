@@ -1005,3 +1005,22 @@ resource "cloudflare_dns_record" "oci_tdude_co_dmarc" {
   ttl     = 1
   proxied = false
 }
+
+# Argo CD on OCI
+resource "cloudflare_dns_record" "gitops_oci_tdude_co_a" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "gitops.oci.tdude.co"
+  content = "147.15.151.36"
+  type    = "A"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "gitops_oci_tdude_co_aaaa" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "gitops.oci.tdude.co"
+  content = "2603:c023:4002:e901:0:af8b:bc3b:1b6c"
+  type    = "AAAA"
+  ttl     = 1
+  proxied = false
+}
