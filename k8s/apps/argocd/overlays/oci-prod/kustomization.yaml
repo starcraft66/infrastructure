@@ -10,6 +10,11 @@ resources:
 
 namespace: argocd
 
+images:
+# These nodes (CRI-O) refuse short image names
+- name: viaductoss/ksops
+  newName: docker.io/viaductoss/ksops
+
 generators:
 - |-
   apiVersion: viaduct.ai/v1
