@@ -1,0 +1,37 @@
+server_url: https://vpn.tdude.co
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 127.0.0.1:9090
+grpc_listen_addr: 127.0.0.1:50443
+unix_socket: /run/headscale/headscale.sock
+disable_check_updates: true
+noise:
+  private_key_path: /etc/headscale-keys/noise_private.key
+prefixes:
+  allocation: sequential
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+database:
+  type: sqlite
+  sqlite:
+    path: /var/lib/headscale/db.sqlite
+    write_ahead_log: true
+derp:
+  urls:
+  - https://controlplane.tailscale.com/derpmap/default
+  auto_update_enabled: true
+  update_frequency: 24h
+dns:
+  base_domain: d.vpn.tdude.co
+  magic_dns: true
+  override_local_dns: false
+  nameservers:
+    global: []
+node:
+  ephemeral:
+    inactivity_timeout: 30m
+policy:
+  mode: file
+logtail:
+  enabled: false
+log:
+  level: info

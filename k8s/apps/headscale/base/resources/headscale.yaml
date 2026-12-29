@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: headscale
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 64Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: headscale
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: headscale}
+  template:
+    metadata:
+      labels: {app: headscale}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+      containers:
+      - name: headscale
+        image: docker.io/headscale/headscale
+        args: [serve]
+        ports:
+        - {name: http, containerPort: 8080}
+        readinessProbe:
+          httpGet: {path: /health, port: http}
+        resources:
+          requests: {cpu: 10m, memory: 64Mi}
+          limits: {memory: 512Mi}
+        volumeMounts:
+        - {name: data, mountPath: /var/lib/headscale}
+        - {name: config, mountPath: /etc/headscale, readOnly: true}
+        - {name: keys, mountPath: /etc/headscale-keys, readOnly: true}
+        - {name: run, mountPath: /run/headscale}
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: headscale
+      - name: config
+        configMap:
+          name: headscale-config
+      - name: keys
+        secret:
+          secretName: headscale-keys
+          defaultMode: 0440
+      - name: run
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: headscale
+spec:
+  selector:
+    app: headscale
+  ports:
+  - {name: http, port: 8080, targetPort: http}

@@ -1,0 +1,60 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: headscale
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-gateway
+    namespace: envoy-gateway
+  listeners:
+  - name: vpn
+    hostname: vpn.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: headscale-tls}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: headscale
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: headscale, sectionName: vpn}
+  hostnames: [vpn.tdude.co]
+  rules:
+  # Clients hold their map requests open
+  - timeouts: {request: 0s}
+    backendRefs:
+    - {name: headscale, port: 8080}
+---
+# The Tailscale control protocol is its own HTTP upgrade type
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: headscale-upgrade
+spec:
+  targetRefs:
+  - {group: gateway.networking.k8s.io, kind: HTTPRoute, name: headscale}
+  httpUpgrade:
+  - {type: tailscale-control-protocol}
+  - {type: websocket}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: to-https
+spec:
+  parentRefs:
+  - {name: envoy-gateway, namespace: envoy-gateway, sectionName: http}
+  hostnames: [vpn.tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {scheme: https, statusCode: 301}
