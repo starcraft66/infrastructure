@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bulwark
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: bulwark}
+  template:
+    metadata:
+      labels: {app: bulwark}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: webmail
+        image: ghcr.io/bulwarkmail/webmail
+        ports:
+        - {name: http, containerPort: 3000}
+        env:
+        - {name: JMAP_SERVER_URL, value: https://mx.tdude.co}
+        - {name: BULWARK_TELEMETRY, value: "off"}
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef: {name: bulwark-session, key: session-secret}
+        readinessProbe:
+          tcpSocket: {port: http}
+        resources:
+          requests: {cpu: 10m, memory: 128Mi}
+          limits: {memory: 768Mi}
+        volumeMounts:
+        # Nothing here needs to outlive the pod while settings sync is off
+        - {name: data, mountPath: /app/data}
+      volumes:
+      - name: data
+        emptyDir: {sizeLimit: 64Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bulwark
+spec:
+  selector:
+    app: bulwark
+  ports:
+  - {name: http, port: 80, targetPort: http}

@@ -1,0 +1,46 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: webmail
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-gateway
+    namespace: envoy-gateway
+  listeners:
+  - name: https
+    hostname: webmail.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: webmail-tls}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: webmail
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: webmail, sectionName: https}
+  hostnames: [webmail.tdude.co]
+  rules:
+  - backendRefs:
+    - {name: bulwark, port: 80}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: webmail-to-https
+spec:
+  parentRefs:
+  - {name: envoy-gateway, namespace: envoy-gateway, sectionName: http}
+  hostnames: [webmail.tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {scheme: https, statusCode: 301}
