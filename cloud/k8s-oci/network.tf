@@ -238,9 +238,9 @@ resource "oci_core_security_list" "public_subnet_sl" {
     }
   }
 
-  # Ingress: mail through the network load balancer (SMTP, submissions, IMAPS)
+  # Ingress through the network load balancer: web, SMTP, submissions, IMAPS
   dynamic "ingress_security_rules" {
-    for_each = setproduct(["0.0.0.0/0", "::/0"], [25, 465, 993])
+    for_each = setproduct(["0.0.0.0/0", "::/0"], [25, 80, 443, 465, 993])
     content {
       stateless   = false
       source      = ingress_security_rules.value[0]
