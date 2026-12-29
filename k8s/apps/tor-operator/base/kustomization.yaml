@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ./resources/namespaces.yaml
+
+helmCharts:
+- name: tor-operator
+  releaseName: tor-operator
+  version: 2.0.2
+  repo: https://agabani.github.io/tor-operator
+  namespace: tor-operator
+  includeCRDs: true
+  skipHooks: true
+  skipTests: true
+  valuesInline:
+    scope:
+      namespaces: [onion]
+    podNetwork:
+      ipFamilies: [IPv4, IPv6]
+
+# The chart's templates leave the namespace to helm
+patches:
+- target: {kind: ServiceAccount, name: tor-operator}
+  patch: |-
+    - {op: add, path: /metadata/namespace, value: tor-operator}
+- target: {kind: Deployment, name: tor-operator}
+  patch: |-
+    - {op: add, path: /metadata/namespace, value: tor-operator}

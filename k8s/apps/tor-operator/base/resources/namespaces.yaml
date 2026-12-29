@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tor-operator
+---
+# The only namespace the operator may act in
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: onion
