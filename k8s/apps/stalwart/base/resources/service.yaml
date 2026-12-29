@@ -12,3 +12,4 @@ spec:
   - {name: smtp, port: 25, targetPort: smtp}
   - {name: submissions, port: 465, targetPort: submissions}
   - {name: imaps, port: 993, targetPort: imaps}
+  - {name: http, port: 8080, targetPort: 8080}

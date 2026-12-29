@@ -71,7 +71,7 @@ spec:
           limits:
             memory: 2Gi
         volumeMounts:
-        - name: data
+        - name: store
           mountPath: /var/lib/stalwart
         - name: config
           mountPath: /etc/stalwart/config.json
@@ -85,10 +85,10 @@ spec:
           name: stalwart-config
   volumeClaimTemplates:
   - metadata:
-      name: data
+      name: store
     spec:
       accessModes: [ReadWriteOnce]
       storageClassName: longhorn
       resources:
         requests:
-          storage: 10Gi
+          storage: 1Gi

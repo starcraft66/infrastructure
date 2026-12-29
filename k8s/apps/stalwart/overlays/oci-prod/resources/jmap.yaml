@@ -1,0 +1,49 @@
+# JMAP only; the admin UI stays inside the cluster
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: jmap
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-gateway
+    namespace: envoy-gateway
+  listeners:
+  - name: https
+    hostname: mx.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: stalwart-tls}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: jmap
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: jmap, sectionName: https}
+  hostnames: [mx.tdude.co]
+  rules:
+  - matches:
+    - path: {type: PathPrefix, value: /jmap}
+    - path: {type: PathPrefix, value: /.well-known/jmap}
+    backendRefs:
+    - {name: stalwart, port: 8080}
+---
+# Webmail is on another origin and calls JMAP from the browser
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: jmap-cors
+spec:
+  targetRefs:
+  - {group: gateway.networking.k8s.io, kind: HTTPRoute, name: jmap}
+  cors:
+    allowOrigins: ["https://webmail.tdude.co"]
+    allowMethods: [GET, POST, OPTIONS]
+    allowHeaders: [Authorization, Content-Type, Accept]
+    allowCredentials: true

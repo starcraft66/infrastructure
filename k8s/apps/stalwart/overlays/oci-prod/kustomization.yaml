@@ -4,6 +4,7 @@ namespace: stalwart
 resources:
 - ../../base
 - ./resources/routes.yaml
+- ./resources/jmap.yaml
 - ./resources/certificate.yaml
 patches:
 - target: {kind: StatefulSet, name: stalwart}
