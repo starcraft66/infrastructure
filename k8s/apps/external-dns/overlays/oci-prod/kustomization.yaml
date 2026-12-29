@@ -8,7 +8,7 @@ namespace: external-dns
 images:
 # Upstream: the SRV fork used elsewhere is amd64-only, these nodes are arm64
 - name: registry.k8s.io/external-dns/external-dns
-  newTag: v0.20.0
+  newTag: v0.24.0@sha256:a80a146d2540fa138565e404f0625157271071a06093021f27ae19d8316d10f9
 
 patches:
 - path: ./patches/dns-ownership.yaml
