@@ -19,6 +19,11 @@ enableIPv6Masquerade: false
 socketLB:
   enabled: true
 
+# Same-node traffic goes through the host, so kube-proxy can undo its
+# translation for pods that use a load balancer address
+endpointRoutes:
+  enabled: true
+
 # OKE's kube-proxy cannot be removed from a basic cluster
 kubeProxyReplacement: false
 
