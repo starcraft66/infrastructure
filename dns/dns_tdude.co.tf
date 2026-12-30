@@ -973,7 +973,7 @@ resource "cloudflare_dns_record" "oci_tdude_co_spf" {
 resource "cloudflare_dns_record" "mx_tdude_co_aaaa" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "mx.tdude.co"
-  content = "2603:c023:4002:e901:0:af8b:bc3b:1b6c"
+  content = "2603:c023:4002:e901:0:cf7d:66e3:1e70"
   type    = "AAAA"
   ttl     = 1
   proxied = false
@@ -1019,7 +1019,7 @@ resource "cloudflare_dns_record" "gitops_oci_tdude_co_a" {
 resource "cloudflare_dns_record" "gitops_oci_tdude_co_aaaa" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "gitops.oci.tdude.co"
-  content = "2603:c023:4002:e901:0:af8b:bc3b:1b6c"
+  content = "2603:c023:4002:e901:0:cf7d:66e3:1e70"
   type    = "AAAA"
   ttl     = 1
   proxied = false
@@ -1037,7 +1037,7 @@ resource "cloudflare_dns_record" "monitoring_oci_tdude_co_a" {
 resource "cloudflare_dns_record" "monitoring_oci_tdude_co_aaaa" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "monitoring.oci.tdude.co"
-  content = "2603:c023:4002:e901:0:af8b:bc3b:1b6c"
+  content = "2603:c023:4002:e901:0:cf7d:66e3:1e70"
   type    = "AAAA"
   ttl     = 1
   proxied = false
