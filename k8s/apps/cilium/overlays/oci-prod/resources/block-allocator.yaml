@@ -37,7 +37,7 @@ metadata:
 rules:
 - apiGroups: [cilium.io]
   resources: [ciliumnodeconfigs]
-  verbs: [get, create, patch]
+  verbs: [get, list, create, patch, delete]
 - apiGroups: [""]
   resources: [pods]
   verbs: [list, delete]

@@ -145,6 +145,12 @@ def reconcile(pool, v4, v6):
         if owner and name != pool and (owner == NODE or owner not in nodes):
             k8s("DELETE", f"{POOLS}/{name}")
             print(f"deleted stale pool {name}")
+    for item in k8s("GET", CONFIGS)["items"]:
+        name = item["metadata"]["name"]
+        ours = item["spec"]["defaults"].get("ipam-default-ip-pool", "").startswith("node-")
+        if ours and name not in nodes:
+            k8s("DELETE", f"{CONFIGS}/{name}")
+            print(f"deleted stale node config {name}")
 
 
 def main():
