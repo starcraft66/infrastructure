@@ -16,6 +16,7 @@ components:
 
 patches:
 - path: ./patches/prometheus.yaml
+- path: ./patches/grafana-sidecar-token.yaml
 
 generators:
 - |-
