@@ -1,6 +1,10 @@
 - op: add
   path: /spec/template/spec/containers/0/args/-
   value: --txt-owner-id=k8s-oci
+# Required since v0.24.0; "sync" was the default before
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --policy=sync
 # Logs what it would change and changes nothing, until the cutover
 - op: add
   path: /spec/template/spec/containers/0/args/-
