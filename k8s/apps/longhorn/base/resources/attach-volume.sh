@@ -25,8 +25,11 @@ while true; do
     done
     # OCI refuses a volume that another node holds, so just try each in turn
     for volume in $volumes; do
-      if oci compute volume-attachment attach --type paravirtualized --instance-id "$node" \
-        --volume-id "$volume" --device "$device" --wait-for-state ATTACHED >/dev/null 2>/tmp/err; then
+      # Losing a race with the other node ends in DETACHED rather than an error
+      state=$(oci compute volume-attachment attach --type paravirtualized --instance-id "$node" \
+        --volume-id "$volume" --device "$device" --wait-for-state ATTACHED --wait-for-state DETACHED \
+        --max-wait-seconds 300 --query 'data."lifecycle-state"' --raw-output 2>/tmp/err)
+      if [ "$state" = ATTACHED ]; then
         echo "attached $volume"
         exit 0
       fi
