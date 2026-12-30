@@ -1,0 +1,4 @@
+# Keep the tdude alerts out of the cluster channel; they have their own route
+- op: add
+  path: /spec/route/matchers/-
+  value: {name: channel, matchType: "!=", value: tdude}

@@ -20,6 +20,7 @@ If the exporter's port 9115 is firewalled to stone's address, allow this one too
 
 == Secrets to fill in
 
-`sops secrets/discord-webhook.yaml`:: `DISCORD_WEBHOOK`
+`sops secrets/discord-webhook.yaml`:: `DISCORD_WEBHOOK` for cluster alerts, the same channel as 235 and 305-1700.
+`sops secrets/discord-webhook-tdude.yaml`:: `DISCORD_WEBHOOK` for alerts labelled `channel: tdude`.
 `sops secrets/grafana-admin-credentials.yaml`:: the Google client ID and secret.
 Add `https://monitoring.oci.tdude.co/login/google` to that client's redirect URIs.

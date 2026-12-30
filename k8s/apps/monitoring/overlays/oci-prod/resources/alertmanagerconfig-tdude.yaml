@@ -1,0 +1,26 @@
+# Alerts labelled channel=tdude (the probes taken over from stone) go to their
+# own Discord channel. Everything else follows the shared component's route.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: discord-tdude
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: alertmanager
+    app.kubernetes.io/part-of: kube-prometheus
+spec:
+  route:
+    receiver: discord-tdude
+    groupBy: ['job']
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 4h
+    matchers:
+    - {name: channel, matchType: "=", value: tdude}
+  receivers:
+  - name: discord-tdude
+    discordConfigs:
+    - apiURL:
+        name: discord-webhook-tdude
+        key: DISCORD_WEBHOOK
+      sendResolved: true
