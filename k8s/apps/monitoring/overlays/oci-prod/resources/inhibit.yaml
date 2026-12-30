@@ -1,0 +1,12 @@
+# One alert, not one per target, when the 235-gw exporter is down
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: inhibit-235-gw
+  namespace: monitoring
+spec:
+  inhibitRules:
+  - sourceMatch:
+    - {name: alertname, matchType: "=", value: BlackboxExporter235GwDown}
+    targetMatch:
+    - {name: alertname, matchType: "=", value: BlackboxProbe235GwScrapeFailed}

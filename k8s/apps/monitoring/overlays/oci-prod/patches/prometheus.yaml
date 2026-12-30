@@ -1,0 +1,50 @@
+apiVersion: monitoring.coreos.com/v1
+kind: Prometheus
+metadata:
+  name: k8s
+  namespace: monitoring
+spec:
+  retentionSize: 4GB
+  storage:
+    volumeClaimTemplate:
+      metadata:
+        # Metrics are disposable: keep this volume out of the Backblaze backups
+        labels:
+          recurring-job.longhorn.io/source: enabled
+          recurring-job-group.longhorn.io/no-backup: enabled
+  # WireGuard tunnel to 235-gw, created in the pod's network namespace. A failure
+  # is logged, not fatal, so the rest of monitoring still starts.
+  initContainers:
+  - name: wireguard
+    image: docker.io/linuxserver/wireguard:1.0.20260223@sha256:86067540fddbd991baa16ddb21ece0f51af2fad829ab2221c443d3e6b243bff3
+    command:
+    - /bin/sh
+    - -c
+    - |
+      (
+        set -e
+        ip link add wg0 type wireguard
+        wg set wg0 private-key /wg-key/private-key \
+          peer CEOeAHqJu8TIU3SetU07W7IE9JMex06+duvQHfm9WQM= \
+          endpoint 235-gw.235.tdude.co:51820 \
+          allowed-ips 2a0c:9a46:636:8a5f::32:0/112 \
+          persistent-keepalive 25
+        ip -6 address add 2a0c:9a46:636:8a5f::32:4/112 dev wg0
+        # Larger packets are lost on the path to 235-gw
+        ip link set wg0 mtu 1280
+        ip link set wg0 up
+      ) || echo "235-gw tunnel setup failed"
+    securityContext:
+      runAsUser: 0
+      runAsNonRoot: false
+      allowPrivilegeEscalation: false
+      capabilities:
+        add: [NET_ADMIN]
+        drop: [ALL]
+    volumeMounts:
+    - {name: wireguard-key, mountPath: /wg-key, readOnly: true}
+  volumes:
+  - name: wireguard-key
+    secret:
+      secretName: wireguard-235-gw
+      defaultMode: 0400

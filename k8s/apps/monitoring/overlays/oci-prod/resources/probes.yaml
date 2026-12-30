@@ -1,0 +1,60 @@
+# Probed from this cluster
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: icmp
+  namespace: monitoring
+spec:
+  jobName: icmp_probe
+  module: icmp
+  interval: 10s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: [235.tdude.co, 305-1700.tdude.co]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: smtp
+  namespace: monitoring
+spec:
+  jobName: smtp_probe
+  module: smtp_banner
+  interval: 60s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: ["mx.tdude.co:25"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: mail-tls
+  namespace: monitoring
+spec:
+  jobName: mail_tls_probe
+  module: tcp_tls
+  interval: 60s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: ["mx.tdude.co:465", "mx.tdude.co:993"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: https
+  namespace: monitoring
+spec:
+  jobName: https_probe_oci
+  module: http_2xx
+  interval: 30s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: ["https://gitops.oci.tdude.co/healthz", "https://monitoring.oci.tdude.co/api/health"]

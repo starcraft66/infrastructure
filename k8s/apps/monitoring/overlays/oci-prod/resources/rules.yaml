@@ -1,0 +1,113 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: oci-watchdog
+  namespace: monitoring
+  labels:
+    prometheus: k8s
+    role: alert-rules
+spec:
+  groups:
+  # Carried over from stone
+  - name: home-watchdog
+    rules:
+    - alert: HttpProbeDown
+      expr: probe_success{job=~"http_probe_235-gw|http_probe_235-gw_authenticated"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'HTTP probe failed for {{ $labels.instance }}'
+    - alert: IcmpProbeDown
+      expr: probe_success{job="icmp_probe"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'Ping failed for {{ $labels.instance }}'
+    - alert: HttpProbeSlowResponse
+      expr: probe_duration_seconds{job="http_probe_235-gw"} > 0.5
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'Slow HTTP response from {{ $labels.instance }}'
+    - alert: HttpAuthenticatedProbeSlowResponse
+      expr: probe_duration_seconds{job="http_probe_235-gw_authenticated"} > 2
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'Slow authenticated HTTP response from {{ $labels.instance }}'
+    - alert: IcmpProbeHighLatency
+      expr: probe_duration_seconds{job="icmp_probe"} > 0.2
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'High ping latency to {{ $labels.instance }}'
+    - alert: SshProbe235GwDown
+      expr: probe_success{job="ssh_probe_235-gw"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'SSH probe failed for {{ $labels.instance }}'
+    - alert: BlackboxExporter235GwDown
+      expr: up{job="blackbox_exporter_235-gw"} == 0 or absent(up{job="blackbox_exporter_235-gw"})
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'The blackbox exporter on 235-gw is unreachable'
+    - alert: BlackboxProbe235GwScrapeFailed
+      expr: up{job=~"ssh_probe_235-gw|http_probe_235-gw|http_probe_235-gw_authenticated"} == 0
+      for: 1m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'Probe through 235-gw failed to scrape for {{ $labels.instance }}'
+  - name: oci
+    rules:
+    - alert: MailProbeDown
+      expr: probe_success{job=~"smtp_probe|mail_tls_probe"} == 0
+      for: 3m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'Mail port {{ $labels.instance }} is not answering'
+    - alert: OciWebProbeDown
+      expr: probe_success{job="https_probe_oci"} == 0
+      for: 3m
+      labels:
+        severity: critical
+      annotations:
+        summary: '{{ $labels.instance }} is not answering'
+    - alert: CertificateExpiringSoon
+      expr: probe_ssl_earliest_cert_expiry - time() < 14 * 86400
+      for: 1h
+      labels:
+        severity: warning
+      annotations:
+        summary: 'Certificate for {{ $labels.instance }} expires within 14 days'
+    - alert: LonghornBackupFailed
+      expr: longhorn_backup_state == 4
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: 'Longhorn backup {{ $labels.backup }} of {{ $labels.volume }} failed'
+    - alert: LonghornBackupStale
+      expr: time() - longhorn_volume_last_backup_at{pvc_namespace!="monitoring"} > 36 * 3600
+      for: 1h
+      labels:
+        severity: warning
+      annotations:
+        summary: 'No backup of {{ $labels.pvc }} for over 36 hours'
+    - alert: LonghornVolumeUnhealthy
+      expr: longhorn_volume_robustness{state=~"degraded|faulted"} == 1
+      for: 15m
+      labels:
+        severity: warning
+      annotations:
+        summary: 'Volume {{ $labels.pvc }} is {{ $labels.state }}'

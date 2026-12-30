@@ -4,14 +4,6 @@ resources:
 - ../../base
 - ./resources/cluster-issuer.yaml
 namespace: cert-manager
-# No Prometheus operator on this cluster
-patches:
-- target: {kind: ServiceMonitor}
-  patch: |-
-    $patch: delete
-    apiVersion: monitoring.coreos.com/v1
-    kind: ServiceMonitor
-    metadata: {name: any}
 
 generators:
 - |-

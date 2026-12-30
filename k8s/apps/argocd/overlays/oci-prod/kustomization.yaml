@@ -42,10 +42,3 @@ configMapGenerator:
 patches:
 - path: ./patches/argocd-cm-patch.yaml
 - path: ./patches/argocd-cmd-params-patch.yaml
-# No Prometheus operator on this cluster
-- target: {kind: ServiceMonitor}
-  patch: |-
-    $patch: delete
-    apiVersion: monitoring.coreos.com/v1
-    kind: ServiceMonitor
-    metadata: {name: any}

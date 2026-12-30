@@ -1,0 +1,25 @@
+= OCI monitoring
+
+Takes over stone's watchdog role and also watches the OCI cluster.
+
+== 235-gw peer
+
+Prometheus reaches the blackbox exporter on 235-gw through its own WireGuard
+tunnel. Add this peer on 235-gw, next to stone's:
+
+* public key: `RTln8lD6bvvxu2AMOZfidqOpx8Q7FEjBfRdk6U/gqVE=`
+* allowed address: `2a0c:9a46:636:8a5f::32:4/128`
+
+Give the peer no address or port: the pod dials in, so 235-gw never dials it.
+It connects over IPv6 from the pod's own address, so a firewall rule for UDP
+51820 must allow the OCI subnet's IPv6 prefix, not the IPv4 NAT address.
+
+The tunnel's MTU is 1280. At 1340 and above, larger replies were lost.
+
+If the exporter's port 9115 is firewalled to stone's address, allow this one too.
+
+== Secrets to fill in
+
+`sops secrets/discord-webhook.yaml`:: `DISCORD_WEBHOOK`
+`sops secrets/grafana-admin-credentials.yaml`:: the Google client ID and secret.
+Add `https://monitoring.oci.tdude.co/login/google` to that client's redirect URIs.

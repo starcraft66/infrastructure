@@ -1,0 +1,78 @@
+# Probed from 235-gw, reached over the WireGuard tunnel
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: http-235-gw
+  namespace: monitoring
+spec:
+  jobName: http_probe_235-gw
+  scrapeInterval: 15s
+  scrapeTimeout: 10s
+  metricsPath: /probe
+  params:
+    module: [http_2xx]
+  staticConfigs:
+  - targets:
+    - https://id.235.tdude.co/healthcheck
+  relabelings:
+  - {sourceLabels: [__address__], targetLabel: __param_target}
+  - {sourceLabels: [__param_target], targetLabel: instance}
+  - {targetLabel: __address__, replacement: "[2a0c:9a46:636:8a5f::32:1]:9115"}
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: http-235-gw-authenticated
+  namespace: monitoring
+spec:
+  jobName: http_probe_235-gw_authenticated
+  scrapeInterval: 30s
+  scrapeTimeout: 15s
+  metricsPath: /probe
+  params:
+    module: [http_2xx_pocket_id]
+  staticConfigs:
+  - targets:
+    - https://sonarr.tdude.co/ping
+    - https://radarr.tdude.co/ping
+    - https://prowlarr.tdude.co/ping
+    - https://lidarr.tdude.co/ping
+  relabelings:
+  - {sourceLabels: [__address__], targetLabel: __param_target}
+  - {sourceLabels: [__param_target], targetLabel: instance}
+  - {targetLabel: __address__, replacement: "[2a0c:9a46:636:8a5f::32:1]:9115"}
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: ssh-235-gw
+  namespace: monitoring
+spec:
+  jobName: ssh_probe_235-gw
+  scrapeInterval: 10s
+  scrapeTimeout: 10s
+  metricsPath: /probe
+  params:
+    module: [ssh_banner]
+  staticConfigs:
+  - targets:
+    - stormfeather.235.tdude.co:22
+    - soarin.235.tdude.co:22
+    - sassaflash.235.tdude.co:22
+    - spitfire.235.tdude.co:22
+    - firestreak.235.tdude.co:22
+  relabelings:
+  - {sourceLabels: [__address__], targetLabel: __param_target}
+  - {sourceLabels: [__param_target], targetLabel: instance}
+  - {targetLabel: __address__, replacement: "[2a0c:9a46:636:8a5f::32:1]:9115"}
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: blackbox-exporter-235-gw
+  namespace: monitoring
+spec:
+  jobName: blackbox_exporter_235-gw
+  scrapeInterval: 15s
+  staticConfigs:
+  - targets: ["[2a0c:9a46:636:8a5f::32:1]:9115"]

@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+# oci-profile branch of the manifests repo; move to a release tag once merged
+- https://git.tdude.co/tristan/kube-prometheus-k8s-235.git//manifests-oci?ref=1699c9de721316fdbb6ba69388c0fe446424aad6
+- ./resources/routes.yaml
+- ./resources/probes.yaml
+- ./resources/scrape-235-gw.yaml
+- ./resources/rules.yaml
+- ./resources/inhibit.yaml
+- ./resources/longhorn-servicemonitor.yaml
+
+components:
+- ../../components/alertmanager-discord
+- ../../components/grafana-dashboards-sidecar
+
+patches:
+- path: ./patches/prometheus.yaml
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/discord-webhook.yaml
+  - ./secrets/grafana-admin-credentials.yaml
+  - ./secrets/wireguard-235-gw.yaml
