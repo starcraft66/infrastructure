@@ -6,7 +6,7 @@ resource "oci_containerengine_cluster" "k8s_cluster" {
   type               = "BASIC_CLUSTER"
 
   cluster_pod_network_options {
-    cni_type = "OCI_VCN_IP_NATIVE"
+    cni_type = "FLANNEL_OVERLAY"
   }
 
   endpoint_config {
@@ -39,11 +39,12 @@ locals {
   # Strip leading "v" from kubernetes_version for image name matching (images use "OKE-1.34.2" not "OKE-v1.34.2")
   k8s_version_bare = trimprefix(var.kubernetes_version, "v")
 
-  # Find the latest OKE-optimized Oracle Linux 8 aarch64 image matching our k8s version
+  # Cilium needs kernel 6.0+ on arm64; OL8 is 5.15 and OL9.8 is UEK8 (6.12)
+  # Find the latest OKE-optimized Oracle Linux 9.8 aarch64 image matching our k8s version
   oke_images = [
     for s in data.oci_containerengine_node_pool_option.node_pool_options.sources :
     s if(
-      length(regexall("Oracle-Linux-8", s.source_name)) > 0 &&
+      length(regexall("Oracle-Linux-9\\.8", s.source_name)) > 0 &&
       length(regexall("aarch64", s.source_name)) > 0 &&
       length(regexall("OKE-${replace(local.k8s_version_bare, ".", "\\.")}-", s.source_name)) > 0
     )
@@ -69,8 +70,7 @@ resource "oci_containerengine_node_pool" "k8s_node_pool" {
     size = var.kubernetes_worker_nodes
 
     node_pool_pod_network_option_details {
-      cni_type       = "OCI_VCN_IP_NATIVE"
-      pod_subnet_ids = [oci_core_subnet.vcn_pod_subnet.id]
+      cni_type = "FLANNEL_OVERLAY"
     }
   }
 

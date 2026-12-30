@@ -7,6 +7,7 @@ resource "oci_core_public_ip" "mail_nlb_ipv4" {
 
   # Assignment is owned by the cloud controller manager
   lifecycle {
+    prevent_destroy = true
     ignore_changes = [private_ip_id]
   }
 }
@@ -23,6 +24,7 @@ resource "oci_core_public_ip" "mail_outbound_ipv4" {
   lifetime       = "RESERVED"
 
   lifecycle {
+    prevent_destroy = true
     ignore_changes = [private_ip_id]
   }
 }
@@ -34,6 +36,7 @@ resource "oci_core_ipv6" "mail_ipv6" {
   subnet_id    = oci_core_subnet.vcn_worker_subnet.id
 
   lifecycle {
+    prevent_destroy = true
     ignore_changes = [vnic_id]
   }
 }
