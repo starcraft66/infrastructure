@@ -28,7 +28,7 @@ spec:
           limits: {memory: 256Mi}
         command: [bash, /scripts/claim-addresses.sh]
         env:
-        - {name: PRIVATE_IP, value: 10.233.192.25}
+        - {name: PRIVATE_IP, value: 10.233.192.10}
         - {name: SUBNET_ID, value: ocid1.subnet.oc1.ca-montreal-1.aaaaaaaa624s5tw774jqitj5dbeucv642ipmqzi7bs6i46ykth74idhmog3q}
         - {name: PUBLIC_IP_ID, value: ocid1.publicip.oc1.ca-montreal-1.amaaaaaailfogciag5lrr2xfatuswkalba66bugfy2x3sglzfzuzwhuoty3a}
         - {name: IPV6_ID, value: ocid1.ipv6.oc1.ca-montreal-1.aaaaaaaany5jl7a62ohqw3u2hxkfcjtvyy3vw6ix47ixjbadozkjlcysppra}
@@ -43,7 +43,7 @@ spec:
         args:
         - |
           IF=$(ip -4 route show default | awk '{print $5; exit}')
-          ip addr replace 10.233.192.25/32 dev "$IF"
+          ip addr replace 10.233.192.10/32 dev "$IF"
           # preferred_lft 0 keeps other traffic from picking the mail address
           ip -6 addr replace 2603:c023:4002:e900:0:4cfa:a7b5:7514/128 dev "$IF" preferred_lft 0 nodad
         securityContext:
