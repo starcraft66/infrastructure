@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# OKE with flannel stopped: pods get addresses from blocks on their
+# worker's own VNIC, so the VCN routes to them without an overlay.
+resources:
+- ./resources/block-allocator.yaml
+- ./resources/deny-instance-metadata.yaml
+
+configMapGenerator:
+- name: cilium-block-allocator
+  namespace: kube-system
+  files:
+  - allocate-blocks.py=./resources/allocate-blocks.py
+  - nat-pods.sh=./resources/nat-pods.sh
+
+images:
+- name: ghcr.io/oracle/oci-cli
+  newTag: "20261230@sha256:033afeb8a5935f3c9d001b24605a0c320a0944399df8c2d323afb2e908c498be"
+- name: docker.io/library/busybox
+  newTag: "1.36@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662"
+
+helmCharts:
+- name: cilium
+  releaseName: cilium
+  valuesFile: ./resources/cilium-values.yaml
+  version: 1.20.6
+  repo: https://helm.cilium.io/
+  namespace: kube-system

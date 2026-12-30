@@ -25,6 +25,29 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
+  name: cilium
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
+spec:
+  project: production
+  destination:
+    namespace: kube-system
+    server: https://kubernetes.default.svc
+  source:
+    repoURL: https://git.tdude.co/tristan/infrastructure.git
+    targetRevision: master
+    path: k8s/apps/cilium/overlays/oci-prod
+  syncPolicy:
+    automated: {}
+    syncOptions:
+    - ServerSideApply=true
+    - SkipDryRunOnMissingResource=true
+    - ClientSideApplyMigration=false
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
   name: gateway-api
   namespace: argocd
   annotations:

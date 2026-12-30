@@ -1,0 +1,19 @@
+# Workers may move and create VCN addresses; pods must not borrow that identity.
+# Host network pods are not affected. Only the metadata ports: the VCN's DNS
+# resolver is at the same address.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-instance-metadata
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    ingress: false
+    egress: false
+  egressDeny:
+  - toCIDR:
+    - 169.254.169.254/32
+    toPorts:
+    - ports:
+      - {port: "80", protocol: TCP}
+      - {port: "443", protocol: TCP}

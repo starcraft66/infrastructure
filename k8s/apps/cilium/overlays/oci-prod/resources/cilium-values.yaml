@@ -1,0 +1,32 @@
+ipam:
+  # One pool per node, written by the block allocator
+  mode: multi-pool
+ipv4:
+  enabled: true
+ipv6:
+  enabled: true
+
+# The VCN delivers each block to the VNIC it is attached to
+routingMode: native
+autoDirectNodeRoutes: false
+ipv4NativeRoutingCIDR: 10.233.192.0/18
+ipv6NativeRoutingCIDR: 2603:c023:4002:e900::/56
+# nat-pods.sh translates pod IPv4; pod IPv6 is public
+enableIPv4Masquerade: false
+enableIPv6Masquerade: false
+# Resolve services at connect time: kube-proxy would otherwise NAT pod traffic
+# to them, as pod addresses are outside its cluster CIDR
+socketLB:
+  enabled: true
+
+# OKE's kube-proxy cannot be removed from a basic cluster
+kubeProxyReplacement: false
+
+operator:
+  replicas: 1
+envoy:
+  enabled: false
+# Unused here, and its chart-generated certificates differ on every render,
+# which Argo CD would keep applying
+hubble:
+  enabled: false
