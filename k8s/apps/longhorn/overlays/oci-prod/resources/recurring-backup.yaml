@@ -1,0 +1,12 @@
+# Every volume with no job label of its own is in the "default" group.
+# Snapshots of running volumes, so a restore is like recovering from a power cut.
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: daily-backup
+spec:
+  task: backup
+  cron: "0 9 * * *" # UTC
+  retain: 14
+  concurrency: 1
+  groups: [default]

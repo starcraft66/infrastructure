@@ -1,0 +1,10 @@
+# Longhorn applies this to its default BackupTarget
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: longhorn-default-resource
+  namespace: longhorn-system
+data:
+  default-resource.yaml: |-
+    "backup-target": "s3://tdude-k8s-oci-backups@us-west-000/"
+    "backup-target-credential-secret": "longhorn-backup-backblaze"

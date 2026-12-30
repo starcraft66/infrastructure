@@ -129,7 +129,7 @@ spec:
   source:
     repoURL: https://git.tdude.co/tristan/infrastructure.git
     targetRevision: master
-    path: k8s/apps/longhorn/base
+    path: k8s/apps/longhorn/overlays/oci-prod
   syncPolicy:
     automated: {}
     syncOptions:
