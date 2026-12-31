@@ -1,0 +1,66 @@
+# Outside watcher for the OCI cluster. Port 25 is not probed: this site's uplink blocks
+# outbound SMTP.
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: oci-web
+  namespace: monitoring
+spec:
+  jobName: oci_web
+  module: http_2xx
+  interval: 60s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static:
+      - https://gitops.oci.tdude.co/healthz
+      - https://monitoring.oci.tdude.co/api/health
+      - https://mx.tdude.co/.well-known/jmap
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: oci-http
+  namespace: monitoring
+spec:
+  jobName: oci_http
+  module: tcp_connect
+  interval: 60s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: ["mx.tdude.co:80"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: Probe
+metadata:
+  name: oci-mail-tls
+  namespace: monitoring
+spec:
+  jobName: oci_mail_tls
+  module: tcp_tls
+  interval: 60s
+  prober:
+    url: blackbox-exporter.monitoring.svc:19115
+  targets:
+    staticConfig:
+      static: ["mx.tdude.co:465", "mx.tdude.co:993"]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: oci-probes
+  namespace: monitoring
+spec:
+  groups:
+  - name: oci-probes
+    rules:
+    - alert: OciProbeFailed
+      expr: probe_success{job=~"oci_.*"} == 0
+      for: 5m
+      labels:
+        severity: critical
+      annotations:
+        summary: '{{ $labels.instance }} on the OCI cluster does not answer from 235.'

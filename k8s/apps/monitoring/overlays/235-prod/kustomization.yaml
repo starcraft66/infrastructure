@@ -3,12 +3,14 @@ kind: Kustomization
 resources:
 - https://git.tdude.co/tristan/kube-prometheus-k8s-235.git//manifests-235?ref=v1.4.3
 - ./resources/nixos-control-plane.yaml
+- ./resources/oci-probes.yaml
 
 components:
 - ../../components/alertmanager-discord
 - ../../components/grafana-dashboards-sidecar
 
 patches:
+- path: ./patches/blackbox-modules.yaml
 - path: ./patches/ingress-dns.yaml
   target:
     kind: Ingress
