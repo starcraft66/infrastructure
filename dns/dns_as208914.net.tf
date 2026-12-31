@@ -93,3 +93,12 @@ resource "cloudflare_dns_record" "dkim_as208914_net_rsa_2026_12" {
   ttl     = 1
   proxied = false
 }
+
+resource "cloudflare_dns_record" "as208914_net_spf" {
+  zone_id = cloudflare_zone.as208914_net.id
+  name    = "as208914.net"
+  content = "v=spf1 mx ip4:170.9.37.188 ip6:2603:c023:4002:e900:0:4cfa:a7b5:7514 -all"
+  type    = "TXT"
+  ttl     = 1
+  proxied = false
+}
