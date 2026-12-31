@@ -22,6 +22,6 @@ configMapGenerator:
 
 images:
 - name: lscr.io/linuxserver/thelounge
-  digest: sha256:34b780d60e71942fdbf7f0aa9b066eaa0748619adb2bec06c5be4ff2560c33d3
+  digest: sha256:0e5678cd35cca533ff602b4b1e1cb380edacbc52030ecb01bd014bade9bff562
 - name: lscr.io/linuxserver/znc
   digest: sha256:4149a82e150fdb816243ad14d1b4570c14edb9a36c96626eb91c3edea9a064bd
