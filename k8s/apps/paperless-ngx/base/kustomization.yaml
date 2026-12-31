@@ -17,7 +17,7 @@ images:
   # https://github.com/just-containers/s6-overlay/issues/600
   newTag: "3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517"
 - name: "gotenberg/gotenberg"
-  newTag: "9.17.1@sha256:8772395cc48750c25e42b6b7bc0285bc0b10778a559f55b20d8590c33c6c9277"
+  newTag: "9.19.1@sha256:ddb764b02da417ecd8c89189d8898779069052ebda192d3db8645df07aaa072d"
 - name: "apache/tika"
   newTag: "3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf"
 
