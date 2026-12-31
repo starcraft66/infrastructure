@@ -2,14 +2,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: site-shitsta
+  name: site-shitstain
 spec:
   replicas: 1
   selector:
-    matchLabels: {app: site-shitsta}
+    matchLabels: {app: site-shitstain}
   template:
     metadata:
-      labels: {app: site-shitsta}
+      labels: {app: site-shitstain}
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -39,9 +39,9 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: site-shitsta
+  name: site-shitstain
 spec:
   selector:
-    app: site-shitsta
+    app: site-shitstain
   ports:
   - {name: http, port: 80, targetPort: http}

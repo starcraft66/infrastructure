@@ -27,19 +27,19 @@ spec:
       mode: Terminate
       certificateRefs:
       - {name: tdude-tls}
-  - name: www-shitsta
+  - name: www-shitstain
     hostname: www.shitsta.in
     port: 443
     protocol: HTTPS
     tls:
       mode: Terminate
       certificateRefs:
-      - {name: shitsta-tls}
-  - name: shitsta
+      - {name: shitstain-tls}
+  - name: shitstain
     hostname: shitsta.in
     port: 443
     protocol: HTTPS
     tls:
       mode: Terminate
       certificateRefs:
-      - {name: shitsta-tls}
+      - {name: shitstain-tls}

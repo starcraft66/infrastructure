@@ -15,4 +15,4 @@ generators:
         exec:
           path: ksops
   files:
-  - ./secrets/shitsta-key.yaml
+  - ./secrets/shitstain-key.yaml

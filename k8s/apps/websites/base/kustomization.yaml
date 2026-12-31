@@ -4,7 +4,7 @@ namespace: websites
 resources:
 - ./resources/namespace.yaml
 - ./resources/tdude.yaml
-- ./resources/shitsta.yaml
+- ./resources/shitstain.yaml
 images:
 - name: registry.tdude.co/tristan/www.tdude.co
   newTag: "e702aa9d@sha256:b0e0c961e494172ff34b7d8e6b3b75c765443d861fb70b22d1ea1d243952f7bc"
