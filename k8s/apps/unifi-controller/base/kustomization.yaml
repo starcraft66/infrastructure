@@ -13,7 +13,7 @@ configMapGenerator:
 
 images:
 - name: ghcr.io/unpoller/unpoller
-  newTag: "v5.15.2@sha256:7863ac14eae22dced441ed077a1cb571c08e58028f538be02e55f903ce8aefbd"
+  newTag: "v5.16.1@sha256:e9a4c78722c7ae09c19dae147b19fe9303689e9b058cc4ab7ac8ea3446e6edef"
 - name: lscr.io/linuxserver/unifi-network-application
   newTag: "10.6.109-ls154@sha256:f782b39e005d4c104b2cfa3185594ce93b3c9bd4b0622cc6559d417844d2d037"
 # Do not let Renovate bump past 4.4: newer MongoDB needs AVX.
