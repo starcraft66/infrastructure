@@ -7,3 +7,7 @@ spec:
   issuerRef: {kind: ClusterIssuer, name: letsencrypt-prod}
   dnsNames:
   - mx.tdude.co
+  # Names mail clients already use; they move here at cutover
+  - smtp.tdude.co
+  - imap.tdude.co
+  - tdude.co
