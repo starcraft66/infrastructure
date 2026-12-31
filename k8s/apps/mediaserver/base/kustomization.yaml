@@ -29,9 +29,9 @@ images:
 - name: ghcr.io/linuxserver/sonarr
   digest: sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
 - name: ghcr.io/linuxserver/lidarr
-  digest: sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d
+  digest: sha256:bf97a09d257a9b6545ffd6dc1d14ac9c1d87ad8a59e7ff18cc008ef20de9038a
 - name: ghcr.io/linuxserver/prowlarr
-  newTag: develop@sha256:cd3767f6cae661fe37afca3d9b803b72a1eecd202dcd7186f4c0069fb578266a
+  newTag: develop@sha256:3e331c32316a7be237c31c31155d61a749ab4be6dc8cb72c4b536ba1dfc9f74c
 - name: ghcr.io/autobrr/qui
   newTag: v1.40.0@sha256:5f84882afaa8ae814b9284355a9dc9858c56b10b5eed0bf174ac8d9143a673d8
 - name: qbittorrentofficial/qbittorrent-nox
@@ -45,8 +45,8 @@ images:
 - name: ghcr.io/llukas22/jellyswarrm
   newTag: "1.0.0@sha256:d60beac8e488d47bad5bf3dad89ade0c33820b6c9ba7e2b3c02763825254271e"
 - name: ghcr.io/connorgallopo/tracearr
-  newTag: "3.4.0@sha256:e40dd4576ff3278f8b2d134a7587745ecabce5d934780b5edb507da2dc47acea"
+  newTag: "3.5.0@sha256:6af09827a7b955f0da1592e610f2a906a248fbec7dbef3414d3c39f8bb0e1df9"
 - name: timescale/timescaledb-ha
-  newTag: "pg18.7-ts2.32.3@sha256:cc6bd9c12357c7434219f0be607d7731fe19a68e529d1d97ac58077505ab1067"
+  newTag: "pg18.7-ts2.32.3@sha256:54edf909dfed6ce57372abf69ed299ffeb35053850ca21ef58ec99b232acd4c3"
 - name: redis
   newTag: "8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
