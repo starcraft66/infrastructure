@@ -2,3 +2,8 @@
 - op: add
   path: /spec/route/matchers/-
   value: {name: channel, matchType: "!=", value: tdude}
+# Two small nodes: one cannot hold all CPU requests if the other fails. Known and
+# accepted, so do not notify (it still shows in Alertmanager).
+- op: add
+  path: /spec/route/matchers/-
+  value: {name: alertname, matchType: "!=", value: KubeCPUOvercommit}
