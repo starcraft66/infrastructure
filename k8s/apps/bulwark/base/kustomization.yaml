@@ -6,4 +6,4 @@ resources:
 - ./resources/bulwark.yaml
 images:
 - name: ghcr.io/bulwarkmail/webmail
-  newTag: "1.26.3@sha256:2c6407a40c4a0413a7d1007978382c4076c4dba6f43d32a9a3f8b37b5eaeaf59"
+  newTag: "1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
