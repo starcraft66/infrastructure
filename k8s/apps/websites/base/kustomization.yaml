@@ -5,10 +5,8 @@ resources:
 - ./resources/namespace.yaml
 - ./resources/tdude.yaml
 - ./resources/shitsta.yaml
-configMapGenerator:
-- name: nginx-site
-  files:
-  - default.conf=./resources/nginx.conf
 images:
-- name: docker.io/nginxinc/nginx-unprivileged
-  newTag: "stable-alpine@sha256:4d831b13e3a78d153ba888f43a784a519944cb8f65a0fad07219a42e5db59456"
+- name: registry.tdude.co/tristan/www.tdude.co
+  newTag: "e702aa9d@sha256:b0e0c961e494172ff34b7d8e6b3b75c765443d861fb70b22d1ea1d243952f7bc"
+- name: registry.tdude.co/tristan/www.shitsta.in
+  newTag: "1244ea6f@sha256:5296b4693727aeb7604f92f6533e03a31160075a67e4cad651f18ef2d1a67364"

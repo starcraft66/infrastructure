@@ -1,23 +1,10 @@
-# Placeholder until the site has a container image: the files live on the volume
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: site-shitsta
-spec:
-  accessModes: [ReadWriteOnce]
-  storageClassName: longhorn
-  resources:
-    requests:
-      storage: 64Mi
----
+# Image built by the CI of tristan/www.shitsta.in on git.tdude.co
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: site-shitsta
 spec:
   replicas: 1
-  strategy:
-    type: Recreate
   selector:
     matchLabels: {app: site-shitsta}
   template:
@@ -31,7 +18,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
       - name: nginx
-        image: docker.io/nginxinc/nginx-unprivileged
+        image: registry.tdude.co/tristan/www.shitsta.in
         securityContext:
           allowPrivilegeEscalation: false
           capabilities: {drop: [ALL]}
@@ -44,16 +31,8 @@ spec:
           requests: {cpu: 5m, memory: 16Mi}
           limits: {memory: 64Mi}
         volumeMounts:
-        - {name: files, mountPath: /srv, readOnly: true}
-        - {name: config, mountPath: /etc/nginx/conf.d, readOnly: true}
         - {name: tmp, mountPath: /tmp}
       volumes:
-      - name: files
-        persistentVolumeClaim:
-          claimName: site-shitsta
-      - name: config
-        configMap:
-          name: nginx-site
       - name: tmp
         emptyDir: {sizeLimit: 32Mi}
 ---
