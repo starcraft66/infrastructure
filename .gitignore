@@ -6,3 +6,6 @@ terraform.tfstate
 terraform.tfstate.*
 charts
 just-flake.just
+
+# Plaintext copies that editor sops plugins leave beside encrypted files
+.decrypted~*
