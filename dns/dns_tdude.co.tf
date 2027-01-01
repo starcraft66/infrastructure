@@ -110,13 +110,12 @@ resource "cloudflare_dns_record" "stone_tdude_co-9998baa886c316c0567b2cfbd3865b9
   proxied = false
 }
 
-resource "cloudflare_dns_record" "vpn_tdude_co" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "vpn.tdude.co"
-  content = "stone.tdude.co"
-  type    = "CNAME"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes vpn.tdude.co now
+removed {
+  from = cloudflare_dns_record.vpn_tdude_co
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "_235-gw_235_tdude_co-f7e5fb3735adc924b4e04b0887a65270" {
