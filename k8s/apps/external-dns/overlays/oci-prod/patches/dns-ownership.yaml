@@ -5,6 +5,10 @@
 - op: add
   path: /spec/template/spec/containers/0/args/-
   value: --policy=sync
+# The record type in its own label keeps the ownership record of a bare domain inside its zone
+- op: add
+  path: /spec/template/spec/containers/0/args/-
+  value: --txt-prefix=_oci-%{record_type}.
 # Logs what it would change and changes nothing, until the cutover
 - op: add
   path: /spec/template/spec/containers/0/args/-

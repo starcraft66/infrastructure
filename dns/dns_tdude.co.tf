@@ -119,24 +119,6 @@ resource "cloudflare_dns_record" "vpn_tdude_co" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "tdude_co-1661589aaef2dd9259f07d22951c6f35" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "tdude.co"
-  content = "158.69.200.227"
-  type    = "A"
-  ttl     = 1
-  proxied = false
-}
-
-resource "cloudflare_dns_record" "www_tdude_co-87e4f41d905d3b6116f38c416dbbd036" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "www.tdude.co"
-  content = "158.69.200.227"
-  type    = "A"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_dns_record" "_235-gw_235_tdude_co-f7e5fb3735adc924b4e04b0887a65270" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "235-gw.235.tdude.co"
@@ -245,15 +227,6 @@ resource "cloudflare_dns_record" "stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396
   proxied = false
 }
 
-resource "cloudflare_dns_record" "tdude_co-c65f52f200afd91efed739ab5122adf1" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "tdude.co"
-  content = "2607:5300:205:200::1:1407"
-  type    = "AAAA"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_dns_record" "spitfire_235_tdude_co-AAAA" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "spitfire.235.tdude.co"
@@ -308,15 +281,6 @@ resource "cloudflare_dns_record" "firestreak_storage_235_tdude_co-AAAA" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "www_tdude_co-110da07cb7c67be474675d1b2b7a6af6" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "www.tdude.co"
-  content = "2607:5300:205:200::1:1407"
-  type    = "AAAA"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_dns_record" "tdude_co-7dec68f62be8c7fd1afc990a62611dfd" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "tdude.co"
@@ -364,7 +328,7 @@ resource "cloudflare_dns_record" "fleetfoot_tdude_co-7f7bb593122417df90d1af66540
 resource "cloudflare_dns_record" "imap_tdude_co-4f31c8d9fb1291a080af75741456cae6" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "imap.tdude.co"
-  content = "tdude.co"
+  content = "stone.tdude.co"
   type    = "CNAME"
   ttl     = 1
   proxied = false
@@ -427,7 +391,7 @@ resource "cloudflare_dns_record" "localhost4_tdude_co-A" {
 resource "cloudflare_dns_record" "smtp_tdude_co-8831319c8ac7c5fe14007b106ec64abf" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "smtp.tdude.co"
-  content = "tdude.co"
+  content = "stone.tdude.co"
   type    = "CNAME"
   ttl     = 1
   proxied = false
@@ -1041,4 +1005,33 @@ resource "cloudflare_dns_record" "monitoring_oci_tdude_co_aaaa" {
   type    = "AAAA"
   ttl     = 1
   proxied = false
+}
+
+# Now managed by external-dns on the OCI cluster
+removed {
+  from = cloudflare_dns_record.tdude_co-1661589aaef2dd9259f07d22951c6f35
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_dns_record.www_tdude_co-87e4f41d905d3b6116f38c416dbbd036
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_dns_record.tdude_co-c65f52f200afd91efed739ab5122adf1
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = cloudflare_dns_record.www_tdude_co-110da07cb7c67be474675d1b2b7a6af6
+  lifecycle {
+    destroy = false
+  }
 }
