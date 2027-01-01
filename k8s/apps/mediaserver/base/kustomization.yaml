@@ -39,7 +39,7 @@ images:
 - name: ghcr.io/seerr-team/seerr
   newTag: v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
 - name: ghcr.io/wizarrrr/wizarr
-  newTag: "v2026.12.2@sha256:a497812475c84a8949f225f316f312674fdfc43a77943b1ce12f461f37051446"
+  newTag: "v2027.1.0@sha256:db16e417dbde6c2e9c16194e2f2c79cf503a7a456fdc4ac338471179d68a6b75"
 - name: ghcr.io/jellyfin/jellyfin
   newTag: "12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
 - name: ghcr.io/llukas22/jellyswarrm
