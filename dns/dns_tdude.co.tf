@@ -632,7 +632,7 @@ resource "cloudflare_dns_record" "dkim_tdude_co_rsa_2026_12" {
 resource "cloudflare_dns_record" "tdude_co_spf" {
   zone_id = cloudflare_zone.tdude_co.id
   name    = "tdude.co"
-  content = "v=spf1 mx ip4:170.9.37.188 ip6:2603:c023:4002:e900:0:4cfa:a7b5:7514 -all"
+  content = "v=spf1 ip4:170.9.37.188 ip6:2603:c023:4002:e900:0:4cfa:a7b5:7514 -all"
   type    = "TXT"
   ttl     = 1
   proxied = false
