@@ -17,6 +17,8 @@ spec:
       - https://gitops.oci.tdude.co/healthz
       - https://monitoring.oci.tdude.co/api/health
       - https://mx.tdude.co/.well-known/jmap
+      - https://tdude.co/
+      - https://www.tdude.co/
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: Probe

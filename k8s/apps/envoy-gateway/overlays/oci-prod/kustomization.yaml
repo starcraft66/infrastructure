@@ -17,7 +17,7 @@ patches:
     metadata:
       name: envoy-gateway
       annotations:
-        external-dns.alpha.kubernetes.io/target: "147.15.151.36,2603:c023:4002:e901:0:cf7d:66e3:1e70"
+        external-dns.kubernetes.io/target: "147.15.151.36,2603:c023:4002:e901:0:cf7d:66e3:1e70"
 # Mail shares the one free network load balancer with web traffic
 - target:
     kind: Gateway
