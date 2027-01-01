@@ -101,13 +101,12 @@ resource "cloudflare_dns_record" "soarin-ilo_tdude_co" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "stone_tdude_co-9998baa886c316c0567b2cfbd3865b9f" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  content = "158.69.200.227"
-  type    = "A"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.stone_tdude_co-9998baa886c316c0567b2cfbd3865b9f
+  lifecycle {
+    destroy = false
+  }
 }
 
 # external-dns on OCI publishes vpn.tdude.co now
@@ -217,13 +216,12 @@ resource "cloudflare_dns_record" "monitor_lava_tdude_co" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396b" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "stone.tdude.co"
-  content = "2607:5300:205:200::1:1407"
-  type    = "AAAA"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396b
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "spitfire_235_tdude_co-AAAA" {
@@ -332,22 +330,20 @@ removed {
   }
 }
 
-resource "cloudflare_dns_record" "legacy_tdude_co-39a6af77e769f2e69db5387e1398af2d" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "legacy.tdude.co"
-  content = "stone.tdude.co"
-  type    = "CNAME"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.legacy_tdude_co-39a6af77e769f2e69db5387e1398af2d
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "cloudflare_dns_record" "monitoring_tdude_co" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "monitoring.tdude.co"
-  content = "stone.tdude.co"
-  type    = "CNAME"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.monitoring_tdude_co
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "STAR_mc_auth_tdude_co-5ee27ab64a29423afad6c2f70ef9d614" {

@@ -83,7 +83,7 @@ let
           ];
           deployment = {
             targetUser = "root";
-            targetHost = system.hostname;
+            targetHost = system.targetHost or system.hostname;
             targetPort = 22;
             replaceUnknownProfiles = true;
             tags = system.tags or [];

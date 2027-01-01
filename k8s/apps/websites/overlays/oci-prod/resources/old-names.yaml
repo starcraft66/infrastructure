@@ -1,0 +1,78 @@
+# Names that used to be served by stone; they only redirect now
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: old-names
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  parentRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: envoy-gateway
+    namespace: envoy-gateway
+  listeners:
+  - name: stone
+    hostname: stone.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: old-names-tls}
+  - name: legacy
+    hostname: legacy.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: old-names-tls}
+  - name: monitoring
+    hostname: monitoring.tdude.co
+    port: 443
+    protocol: HTTPS
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - {name: old-names-tls}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: old-names
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: old-names, sectionName: stone}
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: old-names, sectionName: legacy}
+  hostnames: [stone.tdude.co, legacy.tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {hostname: www.tdude.co, statusCode: 301}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: old-monitoring
+spec:
+  parentRefs:
+  - {group: gateway.networking.k8s.io, kind: ListenerSet, name: old-names, sectionName: monitoring}
+  hostnames: [monitoring.tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {hostname: monitoring.oci.tdude.co, statusCode: 301}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: old-names-to-https
+spec:
+  parentRefs:
+  - {name: envoy-gateway, namespace: envoy-gateway, sectionName: http}
+  hostnames: [stone.tdude.co, legacy.tdude.co, monitoring.tdude.co]
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect: {scheme: https, statusCode: 301}
