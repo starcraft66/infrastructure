@@ -17,3 +17,20 @@ patches:
     kind: Deployment
     name: external-dns
     version: v1
+
+generators:
+- |-
+  apiVersion: viaduct.ai/v1
+  kind: ksops
+  metadata:
+    name: secret-generator
+    annotations:
+      config.kubernetes.io/function: |
+        exec:
+          path: ksops
+  files:
+  - ./secrets/external-dns-cf-token.yaml
+
+labels:
+- pairs:
+    app.kubernetes.io/name: external-dns
