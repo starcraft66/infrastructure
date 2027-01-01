@@ -27,9 +27,9 @@ configMapGenerator:
   - PAPERLESS_TIME_ZONE=America/Toronto
   - PAPERLESS_URL=https://docs.tdude.co
   - PAPERLESS_EMAIL_HOST=smtp.tdude.co
-  - PAPERLESS_EMAIL_PORT=993
+  - PAPERLESS_EMAIL_PORT=465
   - PAPERLESS_EMAIL_HOST_USER=paperless@tdude.co
-  - PAPERLESS_EMAIL_USE_TLS=true
+  - PAPERLESS_EMAIL_USE_TLS=false
   - PAPERLESS_EMAIL_USE_SSL=true
 
 namespace: paperless-ngx
