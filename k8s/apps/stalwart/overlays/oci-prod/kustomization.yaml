@@ -6,6 +6,7 @@ resources:
 - ./resources/routes.yaml
 - ./resources/jmap.yaml
 - ./resources/certificate.yaml
+- ./resources/dns.yaml
 patches:
 - target: {kind: StatefulSet, name: stalwart}
   patch: |-

@@ -49,7 +49,7 @@ resource "cloudflare_dns_record" "yyz-r1_backdoor_as208914_net-A" {
 resource "cloudflare_dns_record" "mail" {
   zone_id  = cloudflare_zone.as208914_net.id
   name     = "as208914.net"
-  content  = "stone.tdude.co"
+  content  = "mx.tdude.co"
   type     = "MX"
   priority = "10"
   ttl      = 1

@@ -324,13 +324,12 @@ resource "cloudflare_dns_record" "fleetfoot_tdude_co-7f7bb593122417df90d1af66540
   proxied = false
 }
 
-resource "cloudflare_dns_record" "imap_tdude_co-4f31c8d9fb1291a080af75741456cae6" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "imap.tdude.co"
-  content = "stone.tdude.co"
-  type    = "CNAME"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.imap_tdude_co-4f31c8d9fb1291a080af75741456cae6
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "legacy_tdude_co-39a6af77e769f2e69db5387e1398af2d" {
@@ -387,19 +386,18 @@ resource "cloudflare_dns_record" "localhost4_tdude_co-A" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "smtp_tdude_co-8831319c8ac7c5fe14007b106ec64abf" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "smtp.tdude.co"
-  content = "stone.tdude.co"
-  type    = "CNAME"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.smtp_tdude_co-8831319c8ac7c5fe14007b106ec64abf
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "tdude_co-7a0081a70287ca28d715fca5b75d14b8" {
   zone_id  = cloudflare_zone.tdude_co.id
   name     = "tdude.co"
-  content  = "stone.tdude.co"
+  content  = "mx.tdude.co"
   type     = "MX"
   priority = "10"
   ttl      = 1
@@ -907,13 +905,12 @@ resource "cloudflare_dns_record" "k8s_oci_outbound_tdude_co_aaaa" {
   proxied = false
 }
 
-resource "cloudflare_dns_record" "mx_tdude_co_a" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "mx.tdude.co"
-  content = "147.15.151.36"
-  type    = "A"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.mx_tdude_co_a
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "oci_tdude_co_mx" {
@@ -933,13 +930,12 @@ resource "cloudflare_dns_record" "oci_tdude_co_spf" {
   ttl     = 1
 }
 
-resource "cloudflare_dns_record" "mx_tdude_co_aaaa" {
-  zone_id = cloudflare_zone.tdude_co.id
-  name    = "mx.tdude.co"
-  content = "2603:c023:4002:e901:0:cf7d:66e3:1e70"
-  type    = "AAAA"
-  ttl     = 1
-  proxied = false
+# external-dns on OCI publishes this now
+removed {
+  from = cloudflare_dns_record.mx_tdude_co_aaaa
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "cloudflare_dns_record" "oci_dkim_v1_ed25519_20261228" {

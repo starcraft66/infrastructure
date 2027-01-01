@@ -1,0 +1,13 @@
+# The mail names follow the shared load balancer
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: mail
+spec:
+  endpoints:
+  - {dnsName: mx.tdude.co, recordType: A, targets: [147.15.151.36]}
+  - {dnsName: mx.tdude.co, recordType: AAAA, targets: ["2603:c023:4002:e901:0:cf7d:66e3:1e70"]}
+  - {dnsName: imap.tdude.co, recordType: A, targets: [147.15.151.36]}
+  - {dnsName: imap.tdude.co, recordType: AAAA, targets: ["2603:c023:4002:e901:0:cf7d:66e3:1e70"]}
+  - {dnsName: smtp.tdude.co, recordType: A, targets: [147.15.151.36]}
+  - {dnsName: smtp.tdude.co, recordType: AAAA, targets: ["2603:c023:4002:e901:0:cf7d:66e3:1e70"]}
