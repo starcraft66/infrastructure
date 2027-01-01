@@ -19,6 +19,8 @@ spec:
       - https://mx.tdude.co/.well-known/jmap
       - https://tdude.co/
       - https://www.tdude.co/
+      - https://shitsta.in/
+      - https://www.shitsta.in/
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: Probe
