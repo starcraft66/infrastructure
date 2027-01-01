@@ -20,8 +20,6 @@ rec {
     overlays = builtins.attrValues inputs.self.overlays;
   };
   hostname = "stone.tdude.co";
-  # stone.tdude.co now names the OCI cluster, so deploys go to the address
-  targetHost = "158.69.200.227";
   magicRollback = false; # set to false when changing net config
   format = "iso";
 }

@@ -101,12 +101,13 @@ resource "cloudflare_dns_record" "soarin-ilo_tdude_co" {
   proxied = false
 }
 
-# external-dns on OCI publishes this now
-removed {
-  from = cloudflare_dns_record.stone_tdude_co-9998baa886c316c0567b2cfbd3865b9f
-  lifecycle {
-    destroy = false
-  }
+resource "cloudflare_dns_record" "stone_tdude_co-9998baa886c316c0567b2cfbd3865b9f" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "stone.tdude.co"
+  content = "158.69.200.227"
+  type    = "A"
+  ttl     = 1
+  proxied = false
 }
 
 # external-dns on OCI publishes vpn.tdude.co now
@@ -216,12 +217,13 @@ resource "cloudflare_dns_record" "monitor_lava_tdude_co" {
   proxied = false
 }
 
-# external-dns on OCI publishes this now
-removed {
-  from = cloudflare_dns_record.stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396b
-  lifecycle {
-    destroy = false
-  }
+resource "cloudflare_dns_record" "stone_tdude_co-8e4a8fb614f12b4a8e2bada62a41396b" {
+  zone_id = cloudflare_zone.tdude_co.id
+  name    = "stone.tdude.co"
+  content = "2607:5300:205:200::1:1407"
+  type    = "AAAA"
+  ttl     = 1
+  proxied = false
 }
 
 resource "cloudflare_dns_record" "spitfire_235_tdude_co-AAAA" {
@@ -325,14 +327,6 @@ resource "cloudflare_dns_record" "fleetfoot_tdude_co-7f7bb593122417df90d1af66540
 # external-dns on OCI publishes this now
 removed {
   from = cloudflare_dns_record.imap_tdude_co-4f31c8d9fb1291a080af75741456cae6
-  lifecycle {
-    destroy = false
-  }
-}
-
-# external-dns on OCI publishes this now
-removed {
-  from = cloudflare_dns_record.legacy_tdude_co-39a6af77e769f2e69db5387e1398af2d
   lifecycle {
     destroy = false
   }
