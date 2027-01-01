@@ -1,4 +1,4 @@
-# The real address (secrets/shitstain-key.yaml). Importing it publishes nothing.
+# The real address (secrets/shitstain-key.yaml).
 apiVersion: tor.agabani.co.uk/v1
 kind: OnionKey
 metadata:
@@ -7,25 +7,13 @@ spec:
   secret:
     name: shitstain-onion-key
 ---
-# Throwaway address for testing while stone still publishes the real one; two
-# publishers of one address overwrite each other. At cutover: stop tor on stone,
-# point the OnionService at "shitstain" and delete this key.
-apiVersion: tor.agabani.co.uk/v1
-kind: OnionKey
-metadata:
-  name: shitstain-test
-spec:
-  autoGenerate: true
-  secret:
-    name: shitstain-test-onion-key
----
 apiVersion: tor.agabani.co.uk/v1
 kind: OnionService
 metadata:
   name: shitstain
 spec:
   onionKey:
-    name: shitstain-test
+    name: shitstain
   ports:
   - target: site-shitstain.websites.svc.cluster.local:80
     virtport: 80
