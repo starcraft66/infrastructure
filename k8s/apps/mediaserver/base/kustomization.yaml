@@ -27,13 +27,13 @@ images:
 - name: ghcr.io/linuxserver/radarr
   digest: sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
 - name: ghcr.io/linuxserver/sonarr
-  digest: sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
+  digest: sha256:ef73b1d80bb71ca20de19b95079b714cab67b685ecf9e6b442cabdbb1da9fbd7
 - name: ghcr.io/linuxserver/lidarr
   digest: sha256:bf97a09d257a9b6545ffd6dc1d14ac9c1d87ad8a59e7ff18cc008ef20de9038a
 - name: ghcr.io/linuxserver/prowlarr
   newTag: develop@sha256:3e331c32316a7be237c31c31155d61a749ab4be6dc8cb72c4b536ba1dfc9f74c
 - name: ghcr.io/autobrr/qui
-  newTag: v1.40.0@sha256:5f84882afaa8ae814b9284355a9dc9858c56b10b5eed0bf174ac8d9143a673d8
+  newTag: v1.41.0@sha256:4679bc835de2ac5ceb42262aa663e3a2e90deaa1b194f5c509af1d6ab305dab3
 - name: qbittorrentofficial/qbittorrent-nox
   newTag: 5.3.2-1@sha256:6b5e82f11632e54ac0392b666f5592cdedfe2d4372eb55a02dcf35f906a12643
 - name: ghcr.io/seerr-team/seerr
