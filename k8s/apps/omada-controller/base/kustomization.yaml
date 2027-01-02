@@ -9,6 +9,6 @@ helmCharts:
 - name: omada-controller
   releaseName: omada-controller
   valuesFile: ./resources/omada-controller.yaml
-  version: 21.4.3
+  version: 21.5.0
   repo: oci://oci.trueforge.org/truecharts
   namespace: omada
